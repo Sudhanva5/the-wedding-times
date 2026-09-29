@@ -63,6 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" as="image" href="/delivery/roll.webp" type="image/webp" />
         <link rel="preload" as="image" href="/delivery/seal.webp" type="image/webp" />
         <link rel="preload" as="image" href="/delivery/tag.webp" type="image/webp" />
+        <link rel="preload" as="image" href="/scene/table-portrait-hd.webp" type="image/webp" media="(max-aspect-ratio: 1/1)" />
+        <link rel="preload" as="image" href="/scene/table-landscape-hd.webp" type="image/webp" media="(min-aspect-ratio: 1/1)" />
       </head>
       <body>
         {children}

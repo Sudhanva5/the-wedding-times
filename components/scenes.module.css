@@ -28,7 +28,7 @@
 }
 
 .home {
-  background-image: url(/scene/table-portrait-soft.jpg);
+  background-image: url(/scene/table-portrait-hd.webp);
 }
 
 .kochi,
@@ -40,32 +40,32 @@
 
 /* The temple scenes load only once the paper has been opened */
 :global([data-stage="open"]) .kochi {
-  background-image: url(/scene/kochi-portrait.jpg);
+  background-image: url(/scene/kochi-portrait-hd.webp);
 }
 
 :global([data-stage="open"]) .karkala {
-  background-image: url(/scene/karkala-portrait.jpg);
+  background-image: url(/scene/karkala-portrait-hd.webp);
 }
 
 :global([data-stage="open"]) .story {
-  background-image: url(/scene/hearts-portrait.jpg);
+  background-image: url(/scene/hearts-portrait-hd.webp);
 }
 
 @media (min-aspect-ratio: 1/1) {
   .home {
-    background-image: url(/scene/table-landscape-soft.jpg);
+    background-image: url(/scene/table-landscape-hd.webp);
   }
 
   :global([data-stage="open"]) .kochi {
-    background-image: url(/scene/kochi-landscape.jpg);
+    background-image: url(/scene/kochi-landscape-hd.webp);
   }
 
   :global([data-stage="open"]) .karkala {
-    background-image: url(/scene/karkala-landscape.jpg);
+    background-image: url(/scene/karkala-landscape-hd.webp);
   }
 
   :global([data-stage="open"]) .story {
-    background-image: url(/scene/hearts-landscape.jpg);
+    background-image: url(/scene/hearts-landscape-hd.webp);
   }
 }
 
