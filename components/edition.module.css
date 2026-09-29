@@ -1,0 +1,94 @@
+.root {
+  position: relative;
+  min-height: 100svh;
+}
+
+/* The teak table everything sits on */
+.table {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--table) url(/scene/table-portrait-soft.jpg) center / cover no-repeat;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .table {
+    background-image: url(/scene/table-landscape-soft.jpg);
+  }
+}
+
+/* a warm pool of light where the paper sits, so the newspaper is the brightest thing on the table */
+.table::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse min(70vw, 900px) 70vh at 50% 42%, rgba(255, 214, 160, 0.13), rgba(255, 214, 160, 0) 70%);
+  pointer-events: none;
+}
+
+.table::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.35) 100%);
+  transition: background-color 900ms ease;
+}
+
+.root[data-stage="open"] .table::after {
+  background-color: rgba(10, 6, 3, 0.34);
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: calc(10px + env(safe-area-inset-top)) 0 calc(88px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 700px) {
+  .main {
+    gap: 36px;
+    padding-top: 44px;
+  }
+}
+
+.rest {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
+/* Hidden under the roll until it is opened */
+.root:not([data-stage="open"]) .front {
+  clip-path: inset(0% 0% 100% 0%);
+}
+
+.root:not([data-stage="open"]) .rest {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.sound {
+  position: fixed;
+  z-index: 40;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(251, 243, 228, 0.3);
+  border-radius: 50%;
+  background: rgba(20, 12, 7, 0.72);
+  color: var(--cream-on-dark);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.sound[aria-pressed="false"] {
+  opacity: 0.8;
+}

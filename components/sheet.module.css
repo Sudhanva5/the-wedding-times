@@ -1,0 +1,68 @@
+/* A single printed page of The Wedding Times */
+.sheet {
+  position: relative;
+  width: var(--paper-w);
+  margin: 0 auto;
+  container-type: inline-size;
+  background-color: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.3),
+    0 14px 28px rgba(0, 0, 0, 0.34),
+    0 40px 90px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+/* subtle cotton-paper grain */
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/scene/paper-grain.jpg) center / 420px auto repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  padding: max(16px, calc(44 * var(--u))) max(16px, calc(45 * var(--u)));
+}
+
+/* Running head at the top of inner pages: date left, place right */
+.strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: max(8px, calc(12 * var(--u)));
+  border-bottom: 0.6px solid var(--rule);
+  font-size: max(12px, calc(19 * var(--u)));
+  letter-spacing: -0.005em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.folio {
+  font-size: max(10.5px, calc(15 * var(--u)));
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.ornament {
+  display: block;
+  width: min(100%, calc(599 * var(--u)));
+  height: auto;
+  margin-inline: auto;
+}
+
+.ornamentFlip {
+  transform: scaleY(-1);
+}
+
+.center {
+  text-align: center;
+}

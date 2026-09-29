@@ -1,0 +1,225 @@
+.masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: max(6px, calc(12 * var(--u)));
+}
+
+.topline {
+  margin: 0;
+  width: 100%;
+  padding-bottom: max(6px, calc(12 * var(--u)));
+  border-bottom: 0.6px solid var(--rule);
+  text-align: center;
+  font-weight: 600;
+  font-size: max(10px, calc(18 * var(--u)));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wordmark {
+  margin: 0;
+  width: 100%;
+  line-height: 0;
+}
+
+.wordmark img {
+  width: 100%;
+  height: auto;
+}
+
+.dateline {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(7px, calc(12 * var(--u))) 0;
+  border-top: 0.6px solid var(--rule);
+  border-bottom: 0.6px solid var(--rule);
+  font-size: max(11.5px, calc(19 * var(--u)));
+  letter-spacing: -0.005em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@container (max-width: 430px) {
+  .forever {
+    display: none;
+  }
+}
+
+.kicker {
+  margin: max(10px, calc(16 * var(--u))) 0 0;
+  text-align: center;
+  font-size: max(15.5px, calc(25 * var(--u)));
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.kicker strong {
+  color: var(--ink);
+  font-weight: 700;
+  font-style: normal;
+  padding: 0 0.12em;
+  /* highlighter swipe under the guest's name */
+  background-image: linear-gradient(rgba(201, 162, 74, 0.42), rgba(201, 162, 74, 0.42));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 38%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.headline {
+  margin: 0;
+  padding: max(10px, calc(16 * var(--u))) calc(10 * var(--u));
+  border-bottom: 0.6px solid var(--rule);
+  text-align: center;
+  font-weight: 800;
+  font-size: calc(66 * var(--u));
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.cover {
+  position: relative;
+  margin: max(14px, calc(25 * var(--u))) 0 0;
+  aspect-ratio: 776 / 883;
+  overflow: hidden;
+  background: #caa98c;
+}
+
+.coverImg {
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(52, 16, 4, 0.62) 0%, rgba(52, 16, 4, 0.18) 26%, transparent 42%);
+  pointer-events: none;
+}
+
+.names {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(32 * var(--u));
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: calc(21 * var(--u));
+  color: #fff;
+  font-weight: 600;
+  font-size: calc(72 * var(--u));
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-shadow: 0 1px 12px rgba(40, 10, 0, 0.25);
+}
+
+.amp {
+  font-size: 1.15em;
+  font-weight: 400;
+}
+
+.note {
+  margin: max(16px, calc(28 * var(--u))) 0 0;
+  padding: max(12px, calc(20 * var(--u))) max(14px, calc(24 * var(--u)));
+  border-top: 2px solid var(--ink);
+  border-bottom: 0.6px solid var(--rule);
+  background: rgba(0, 0, 0, 0.035);
+  font-size: max(16.5px, calc(24 * var(--u)));
+  line-height: 1.55;
+}
+
+.note p {
+  margin: 0;
+}
+
+.noteLabel {
+  display: block;
+  margin-bottom: 6px;
+  font-size: max(11.5px, calc(15 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wax);
+}
+
+.noteSign {
+  margin-top: 6px !important;
+  font-weight: 600;
+  text-align: right;
+}
+
+.inside {
+  margin-top: max(16px, calc(28 * var(--u)));
+  padding-top: max(10px, calc(14 * var(--u)));
+  border-top: 0.6px solid var(--rule);
+  display: flex;
+  gap: 10px 14px;
+  align-items: baseline;
+  font-size: max(14.5px, calc(20 * var(--u)));
+}
+
+.insideLabel {
+  flex: none;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.8em;
+}
+
+.inside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.inside a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  padding-bottom: 1px;
+}
+
+.inside a:hover {
+  border-color: var(--ink);
+}
+
+.inside b {
+  font-weight: 800;
+  font-size: 0.78em;
+  color: var(--wax);
+  margin-left: 2px;
+}
+
+/* ---------- display type: Instrument Serif ---------- */
+.headline {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: calc(78 * var(--u));
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.names {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: calc(94 * var(--u));
+  letter-spacing: -0.01em;
+}
+
+.noteSign {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.3em;
+}

@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.vercel
+# 56MB source export of the printed invite, kept locally only
+Invitationn.pdf

@@ -1,0 +1,54 @@
+.wrap {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--table) url(/scene/table-portrait-soft.jpg) center / cover no-repeat;
+}
+
+.sheet {
+  width: min(100%, 540px);
+  padding: 40px 28px 36px;
+  background: var(--paper);
+  text-align: center;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.34),
+    0 40px 90px rgba(0, 0, 0, 0.42);
+}
+
+.mark {
+  width: min(100%, 340px);
+  height: auto;
+  margin: 0 auto;
+  padding-bottom: 18px;
+  border-bottom: 0.6px solid var(--rule);
+}
+
+.title {
+  margin: 26px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(30px, 7vw, 40px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.body {
+  margin: 12px 0 0;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 24px;
+  padding: 10px 22px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}

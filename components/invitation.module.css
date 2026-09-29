@@ -1,0 +1,132 @@
+.page {
+  text-align: center;
+}
+
+.page p {
+  margin: 0;
+}
+
+.ganesh {
+  width: max(52px, calc(85 * var(--u)));
+  height: auto;
+  margin: max(24px, calc(55 * var(--u))) auto 0;
+}
+
+.blessing {
+  margin-top: max(10px, calc(16 * var(--u))) !important;
+  font-size: max(15.5px, calc(25 * var(--u)));
+  line-height: 1;
+}
+
+.hosts {
+  margin-top: max(18px, calc(44 * var(--u)));
+}
+
+.parents {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: max(10px, calc(24 * var(--u)));
+  font-weight: 600;
+  font-size: max(21px, calc(50 * var(--u)));
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.amp {
+  font-size: 1.12em;
+  font-weight: 400;
+}
+
+.address {
+  margin-top: 4px !important;
+  font-size: max(15.5px, calc(25 * var(--u)));
+  line-height: 1.4;
+}
+
+.request {
+  margin: max(16px, calc(24 * var(--u))) auto 0 !important;
+  max-width: calc(726 * var(--u));
+  font-size: max(17.5px, calc(28 * var(--u)));
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.person {
+  margin-top: max(26px, calc(62 * var(--u)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: max(8px, calc(16 * var(--u)));
+}
+
+.name {
+  font-weight: 700;
+  font-size: max(27px, calc(60 * var(--u)));
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.lineage {
+  max-width: calc(690 * var(--u));
+  font-size: max(15px, calc(22 * var(--u)));
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.parentsOf {
+  max-width: calc(726 * var(--u));
+  font-size: max(16.5px, calc(28 * var(--u)));
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.with {
+  margin-top: max(24px, calc(64 * var(--u)));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: max(10px, calc(18 * var(--u)));
+  font-style: italic;
+  font-weight: 400;
+  font-size: max(23px, calc(44 * var(--u)));
+  line-height: 1;
+}
+
+.with img {
+  width: max(56px, calc(100 * var(--u)));
+  height: auto;
+}
+
+.mirror {
+  transform: scaleX(-1);
+}
+
+.bottomOrnament {
+  margin-top: max(28px, calc(76 * var(--u))) !important;
+  margin-bottom: max(8px, calc(24 * var(--u))) !important;
+}
+
+/* ---------- display type: Instrument Serif ---------- */
+.parents {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: max(26px, calc(58 * var(--u)));
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.name {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: max(34px, calc(72 * var(--u)));
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.with {
+  font-family: var(--serif);
+  font-size: max(27px, calc(52 * var(--u)));
+}
