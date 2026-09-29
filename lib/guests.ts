@@ -49,7 +49,7 @@ const PEOPLE: Guest[] = [
   { code: "2ubyg", name: "Ambuja Acharya", copyNo: 110, host: "groom", sangeet: true, personal: true },
   // Tharle Bois, from the Marriage Invitation sheet (Sagar Prabhu is 89hej above)
   { code: "tbp6y", name: "Shreya R", copyNo: 113, host: "groom", sangeet: true, personal: true },
-  { code: "utgd8", name: "Pratik Nayak", copyNo: 114, host: "groom", sangeet: true, personal: true },
+  { code: "utgd8", name: "Prathik Nayak", copyNo: 114, host: "groom", sangeet: true, personal: true },
   { code: "9faac", name: "Sahana Prabhu", copyNo: 115, host: "groom", sangeet: true, personal: true },
   { code: "daq5h", name: "Udith Shetty", copyNo: 116, host: "groom", sangeet: true, personal: true },
   { code: "3qcff", name: "Vineeth Shetty", copyNo: 117, host: "groom", sangeet: true, personal: true },
