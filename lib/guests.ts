@@ -31,33 +31,34 @@ const EDITIONS: Guest[] = [
 ];
 
 // Personal links. Codes are short and random (no 0/o, 1/l/i).
+// Names are first names only (Sudhanva's rule): they show on the tag, the front page and the preview.
 // host: "groom" = Sudhanva's parents invite, "bride" = Sneha's parents invite. sangeet: false leaves it out.
 const PEOPLE: Guest[] = [
   // samples used while building the site
   { code: "k7m2q", name: "Ravi Uncle & Family", copyNo: 47, host: "bride", sangeet: true, personal: true },
   { code: "p3xw8", name: "Ananya", copyNo: 112, host: "groom", sangeet: false, personal: true },
   // guests
-  { code: "89hej", name: "Sagar Prabhu", copyNo: 101, host: "groom", sangeet: true, personal: true },
+  { code: "89hej", name: "Sagar", copyNo: 101, host: "groom", sangeet: true, personal: true },
   { code: "dz8sw", name: "Preeta", copyNo: 102, host: "bride", sangeet: true, personal: true },
   { code: "xb4a4", name: "Prachi", copyNo: 103, host: "groom", sangeet: false, personal: true },
   { code: "733yp", name: "Gauri", copyNo: 104, host: "groom", sangeet: true, personal: true },
   { code: "vqrq8", name: "Sneha", copyNo: 105, host: "groom", sangeet: true, personal: true },
   { code: "fe9nz", name: "Preetha", copyNo: 106, host: "bride", sangeet: true, personal: true },
-  { code: "8ucah", name: "Rajesh M", copyNo: 107, host: "bride", sangeet: true, personal: true },
-  { code: "f8mh6", name: "Roshan R", copyNo: 108, host: "bride", sangeet: true, personal: true },
-  { code: "vj686", name: "Muralidhar Acharya", copyNo: 109, host: "groom", sangeet: true, personal: true },
-  { code: "2ubyg", name: "Ambuja Acharya", copyNo: 110, host: "groom", sangeet: true, personal: true },
+  { code: "8ucah", name: "Rajesh", copyNo: 107, host: "bride", sangeet: true, personal: true },
+  { code: "f8mh6", name: "Roshan", copyNo: 108, host: "bride", sangeet: true, personal: true },
+  { code: "vj686", name: "Muralidhar", copyNo: 109, host: "groom", sangeet: true, personal: true },
+  { code: "2ubyg", name: "Ambuja", copyNo: 110, host: "groom", sangeet: true, personal: true },
   // Tharle Bois, from the Marriage Invitation sheet (Sagar Prabhu is 89hej above)
-  { code: "tbp6y", name: "Shreya R", copyNo: 113, host: "groom", sangeet: true, personal: true },
-  { code: "utgd8", name: "Prathik Nayak", copyNo: 114, host: "groom", sangeet: true, personal: true },
-  { code: "9faac", name: "Sahana Prabhu", copyNo: 115, host: "groom", sangeet: true, personal: true },
-  { code: "daq5h", name: "Udith Shetty", copyNo: 116, host: "groom", sangeet: true, personal: true },
-  { code: "3qcff", name: "Vineeth Shetty", copyNo: 117, host: "groom", sangeet: true, personal: true },
-  { code: "gu9qe", name: "Ghate Megha", copyNo: 118, host: "groom", sangeet: true, personal: true },
-  { code: "fznc9", name: "Sudesh Hegde", copyNo: 119, host: "groom", sangeet: true, personal: true },
-  { code: "bf6r9", name: "Sahana Hegde", copyNo: 120, host: "groom", sangeet: true, personal: true },
-  { code: "t79sm", name: "Leeladhar Shetty", copyNo: 121, host: "groom", sangeet: true, personal: true },
-  { code: "pbc9a", name: "Kritika Shetty", copyNo: 122, host: "groom", sangeet: true, personal: true },
+  { code: "tbp6y", name: "Shreya", copyNo: 113, host: "groom", sangeet: true, personal: true },
+  { code: "utgd8", name: "Prathik", copyNo: 114, host: "groom", sangeet: true, personal: true },
+  { code: "9faac", name: "Sahana", copyNo: 115, host: "groom", sangeet: true, personal: true },
+  { code: "daq5h", name: "Udith", copyNo: 116, host: "groom", sangeet: true, personal: true },
+  { code: "3qcff", name: "Vineeth", copyNo: 117, host: "groom", sangeet: true, personal: true },
+  { code: "gu9qe", name: "Megha", copyNo: 118, host: "groom", sangeet: true, personal: true },
+  { code: "fznc9", name: "Sudesh", copyNo: 119, host: "groom", sangeet: true, personal: true },
+  { code: "bf6r9", name: "Sahana", copyNo: 120, host: "groom", sangeet: true, personal: true },
+  { code: "t79sm", name: "Leeladhar", copyNo: 121, host: "groom", sangeet: true, personal: true },
+  { code: "pbc9a", name: "Kritika", copyNo: 122, host: "groom", sangeet: true, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
