@@ -200,7 +200,8 @@ export type Invitation = {
 };
 
 const SNEHA_LINEAGE = "(Granddaughter of Smt. Bhoomi Ammal & Late Sri Madhusudhanan Potti, and Smt. Leelavathi Ammal & Late Sri Rajagopala Kukkilaya)";
-const SUDHANVA_LINEAGE = "(Grandson of Late Smt. Ratnavathi & Late Shri. Madhava Acharya, Sanoor)";
+const SUDHANVA_LINEAGE =
+  "(Grandson of Late Shri.\u00a0Ramakrishna Bhat & Late Smt.\u00a0Leelavathi, and Late Smt.\u00a0Ratnavathi & Late Shri.\u00a0Madhava Acharya, Sanoor)";
 
 /** The formal invitation, from Sneha's parents ("bride") or from Sudhanva's parents ("groom"). */
 export const INVITATION: Record<"bride" | "groom", Invitation> = {
