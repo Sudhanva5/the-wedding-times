@@ -3,7 +3,7 @@
   display: grid;
   place-items: center;
   padding: 24px 16px;
-  background: var(--table) url(/scene/table-portrait-hd.webp) center / cover no-repeat;
+  background: var(--table) url(/scene/table-portrait-oil.webp) center / cover no-repeat;
 }
 
 .sheet {
