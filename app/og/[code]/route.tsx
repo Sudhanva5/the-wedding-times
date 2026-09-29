@@ -42,8 +42,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
   const rollLeft = (1200 - rollW) / 2;
   const rollTop = 200;
   const knot = { x: rollLeft + KNOT.x * rollW, y: rollTop + KNOT.y * rollH };
-  const printLeft = rollLeft + 0.07 * rollW;
-  const printRight = rollLeft + rollW * 0.94;
 
   // The tag hangs from the knot; rotate about its own centre so the twine's end still meets the knot.
   const tagW = 104;
@@ -73,8 +71,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
         <div
           style={{
             position: "absolute",
-            left: printRight - 240,
-            width: 240,
+            left: rollLeft + 0.723 * rollW + sealW / 4 - 100,
+            width: 200,
             top: rollTop + rollH / 2 - 21,
             display: "flex",
             flexDirection: "column",

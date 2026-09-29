@@ -129,7 +129,9 @@
    clear of the seal on a phone (about 10.5px there) and lets it reach 16px on a laptop. */
 .printIssue {
   position: absolute;
-  right: 6%;
+  /* centred between the seal's right edge (49.05% plus half the seal) and where the
+     right end starts to curl (95.6%): midpoint 72.3% plus a quarter seal */
+  left: calc(72.3% + var(--seal-w) / 4);
   top: 50%;
   display: flex;
   flex-direction: column;
@@ -142,7 +144,7 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: #262320;
-  transform: translateY(-50%) scaleY(0.94);
+  transform: translate(-50%, -50%) scaleY(0.94);
 }
 
 /* ---------- the tag: tied to the same twine, lying on the table ---------- */
