@@ -6,8 +6,6 @@ export type Venue = {
   address: string;
   /** Opens Google Maps directions to the exact place */
   mapsUrl: string;
-  /** Google Maps embed (Share > Embed a map), shown as a map on the page */
-  embedUrl?: string;
 };
 export type DressCode = { title: string; note: string; swatches: Swatch[] };
 
@@ -48,6 +46,8 @@ export type Chapter = {
   events: WeddingEvent[];
   /** The sign that appears in the mist on the way into this chapter */
   arrival: ArrivalSign;
+  /** A short line of blessings at the foot of the page */
+  blessings?: { label: string; name: string };
 };
 
 const TEMPLE: Venue = {
@@ -56,8 +56,6 @@ const TEMPLE: Venue = {
   // Muthukulangara Sree Santhana Gopala Sree Krishna Swamy Temple, Eroor Rd (X88Q+7PR), 9.96574, 76.33925
   mapsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Muthukulangara%20Sree%20Santhana%20Gopala%20Sree%20Krishna%20Swamy%20Temple%2C%20Eroor%20Rd%2C%20Eroor%20South%2C%20Ernakulam%2C%20Kerala%20682306",
-  embedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4605.020619543675!2d76.339254!3d9.9657393!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b087337ec906905%3A0xc8e97e10e6f474ad!2sMuthukulangara%20Sree%20Santhana%20Gopala%20Sree%20Krishna%20Swamy%20Temple!5e0!3m2!1sen!2sin!4v1790678828089!5m2!1sen!2sin",
 };
 
 const RAGHAVENDRA_MATA: Venue = {
@@ -137,6 +135,7 @@ export const CHAPTERS: Chapter[] = [
       native: [{ text: "കൊച്ചിയിലേക്ക് സ്വാഗതം", lang: "ml" }],
       line: "Sangeet & Wedding · 25 & 26 Nov",
     },
+    blessings: { label: "Blessings from", name: "Roshan R" },
   },
   {
     id: "karkala",
@@ -158,6 +157,76 @@ export const CHAPTERS: Chapter[] = [
 
 export const EVENTS: WeddingEvent[] = [SANGEET, WEDDING, RECEPTION];
 
+/** Guests who aren't invited to the Sangeet get a Kochi edition with only the Wedding in it. */
+export function chaptersFor(sangeet: boolean): Chapter[] {
+  if (sangeet) return CHAPTERS;
+  return CHAPTERS.map((c) =>
+    c.id !== "kochi"
+      ? c
+      : { ...c, dates: "Thursday, 26 November, 2026", title: "Wedding", events: [WEDDING], arrival: { ...c.arrival, line: "Wedding · 26 Nov" } },
+  );
+}
+
+export function dateRangeFor(sangeet: boolean) {
+  return sangeet ? "25 to 29 November, 2026" : "26 to 29 November, 2026";
+}
+
+export function summaryFor(sangeet: boolean) {
+  return sangeet
+    ? "Sneha & Sudhanva are getting married. Sangeet 25 Nov and Wedding 26 Nov in Kochi, Reception 29 Nov in Karkala."
+    : "Sneha & Sudhanva are getting married. Wedding 26 Nov in Kochi, Reception 29 Nov in Karkala.";
+}
+
+type Person = {
+  honorific: string;
+  name: string;
+  /** "parents" lines are set a size up from "lineage" lines, as on the printed card */
+  lines: { text: string; kind: "parents" | "lineage" }[];
+};
+
+export type Invitation = {
+  hosts: [string, string];
+  home: string;
+  child: "daughter" | "son";
+  first: Person;
+  second: Person;
+};
+
+const SNEHA_LINEAGE = "(Granddaughter of Smt. Bhoomi Ammal & Late Sri Madhusudhanan Potti, and Smt. Leelavathi Ammal & Late Sri Rajagopala Kukkilaya)";
+const SUDHANVA_LINEAGE = "(Grandson of Late Smt. Ratnavathi & Late Shri. Madhava Acharya, Sanoor)";
+
+/** The formal invitation, from Sneha's parents ("bride") or from Sudhanva's parents ("groom"). */
+export const INVITATION: Record<"bride" | "groom", Invitation> = {
+  bride: {
+    hosts: ["Smt. M. Preetha", "Sri M. Rajesh"],
+    home: "(MLA Road, Udayamperoor)",
+    child: "daughter",
+    first: { honorific: "Chi. Sou.", name: "Sneha", lines: [{ text: SNEHA_LINEAGE, kind: "lineage" }] },
+    second: {
+      honorific: "Chi.",
+      name: "Sudhanva Acharya",
+      lines: [
+        { text: "(Son of Smt. Ambuja & Sri. Muralidhara Acharya, Berke House, Sanoor)", kind: "parents" },
+        { text: SUDHANVA_LINEAGE, kind: "lineage" },
+      ],
+    },
+  },
+  groom: {
+    hosts: ["Smt. Ambuja", "Sri. Muralidhara Acharya"],
+    home: "(Berke House, Sanoor)",
+    child: "son",
+    first: { honorific: "Chi.", name: "Sudhanva Acharya", lines: [{ text: SUDHANVA_LINEAGE, kind: "lineage" }] },
+    second: {
+      honorific: "Chi. Sou.",
+      name: "Sneha",
+      lines: [
+        { text: "(Daughter of Smt. M. Preetha & Sri M. Rajesh, MLA Road, Udayamperoor)", kind: "parents" },
+        { text: SNEHA_LINEAGE, kind: "lineage" },
+      ],
+    },
+  },
+};
+
 /** The cloud break before the couple's story */
 export const STORY_ARRIVAL: ArrivalSign = {
   eyebrow: "And now",
@@ -170,10 +239,6 @@ export const STORY_ARRIVAL: ArrivalSign = {
   line: "Kerala weds Karnataka",
 };
 
-export const COUPLE = {
-  bride: { role: "The bride", from: "From Kerala", name: "Sneha", native: "സ്നേഹ", lang: "ml" as const, home: "Kochi, Kerala" },
-  groom: { role: "The groom", from: "From Karnataka", name: "Sudhanva", native: "ಸುಧನ್ವ", lang: "kn" as const, home: "Karkala, Karnataka" },
-};
 
 export const STORY = {
   first: {
@@ -201,9 +266,11 @@ export const DEFAULT_GALLERY: MediaItem[] = [
 
 export const SAVE_THE_DATE: MediaItem = { type: "soon", title: "The save-the-date film", caption: "Premieres here soon" };
 
-// "Raga Valachi Nadaswaram" by Saseendran (Kannur), Pixabay Content License: free to use, no credit needed.
-// The piece ends at about 34.5s, so it restarts there with a soft fade.
+// "wedding-music.wav" by xserra on Freesound (https://freesound.org/s/320245/), CC BY 4.0:
+// two nadaswarams and thavil at a Chennai wedding. Looped at 2:49 to skip a loud passage.
+// CC BY needs a visible credit, so a small line sits under "Soft nadaswaram will play".
 export const AUDIO = {
   src: "/audio/nadaswaram.mp3",
-  loopEnd: 34.4,
+  loopEnd: 169,
+  credit: "Recording: xserra · freesound.org/s/320245 · CC BY 4.0 (trimmed)",
 };

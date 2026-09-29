@@ -26,12 +26,11 @@
   text-wrap: balance;
 }
 
-/* ---------- date cards ---------- */
+/* ---------- dates: only the calendar page has a box ---------- */
 .dates {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: max(10px, calc(20 * var(--u)));
-  margin-bottom: max(12px, calc(20 * var(--u)));
+  gap: max(12px, calc(24 * var(--u)));
 }
 
 .dateRow {
@@ -41,26 +40,21 @@
   gap: 12px;
 }
 
-.dateRow .dateCard {
-  flex: 0 1 max(200px, calc(360 * var(--u)));
-}
-
 .dateCard {
   display: flex;
   align-items: stretch;
+  gap: max(10px, calc(18 * var(--u)));
   min-width: 0;
-  border: 1px solid var(--ink);
-  background: var(--paper);
 }
 
-/* the calendar page runs the full height of the card */
 .badge {
   flex: none;
   width: max(54px, calc(92 * var(--u)));
   display: flex;
   flex-direction: column;
   text-align: center;
-  border-right: 1px solid var(--ink);
+  border: 1px solid var(--ink);
+  background: var(--paper);
 }
 
 .badgeDay {
@@ -93,7 +87,6 @@
 
 .dateInfo {
   min-width: 0;
-  padding: max(9px, calc(16 * var(--u))) max(10px, calc(18 * var(--u)));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -127,21 +120,26 @@
   color: var(--ink-soft);
 }
 
-/* ---------- secondary buttons ---------- */
-.secondary,
-.directions {
+/* ---------- CTAs sit on the right ---------- */
+.ctaRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: max(14px, calc(24 * var(--u)));
+}
+
+.secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 10px 18px;
+  min-height: 44px;
+  padding: 9px 16px;
   border: 1px solid var(--ink);
   border-radius: 2px;
   background: transparent;
   color: var(--ink);
   font-weight: 700;
-  font-size: max(14.5px, calc(19 * var(--u)));
+  font-size: max(14px, calc(19 * var(--u)));
   letter-spacing: 0.01em;
   text-decoration: none;
   white-space: nowrap;
@@ -149,29 +147,21 @@
   transition: background-color 160ms ease;
 }
 
-.secondary:hover,
-.directions:hover {
+.secondary:hover {
   background: rgba(0, 0, 0, 0.06);
 }
 
 .calWrap {
   position: relative;
-}
-
-.calWrap[data-align="stretch"] .secondary {
-  width: 100%;
-}
-
-.calWrap[data-align="end"] {
   flex: none;
 }
 
 .calMenu {
   position: absolute;
   top: calc(100% + 6px);
-  left: 0;
   right: 0;
   z-index: 5;
+  min-width: 230px;
   display: flex;
   flex-direction: column;
   background: var(--paper);
@@ -185,9 +175,12 @@
     transform 140ms ease;
 }
 
-.calWrap[data-align="end"] .calMenu {
-  left: auto;
-  min-width: 220px;
+.calWrap[data-align="stretch"] .secondary {
+  width: 100%;
+}
+
+.calWrap[data-align="stretch"] .calMenu {
+  left: 0;
 }
 
 .calMenu[data-open] {
@@ -217,107 +210,59 @@
   border-top: 0.6px solid var(--rule);
 }
 
-/* ---------- location ---------- */
-.location {
+/* ---------- detail rows: location and colour code share one layout ---------- */
+.detail {
   display: flex;
-  flex-direction: column;
-  gap: max(14px, calc(22 * var(--u)));
-}
-
-.map {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border: 1px solid var(--ink);
-  background: #e9e3d6;
-  overflow: hidden;
-}
-
-@container (min-width: 520px) {
-  .map {
-    aspect-ratio: 16 / 9;
-  }
-}
-
-.map iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  /* a little newsprint tone so the map belongs to the page */
-  filter: grayscale(0.35) sepia(0.2) contrast(1.02);
-}
-
-.venueRow {
-  display: flex;
-  align-items: flex-start;
-  gap: max(12px, calc(20 * var(--u)));
+  flex-wrap: wrap;
+  align-items: center;
+  gap: max(12px, calc(18 * var(--u))) max(12px, calc(20 * var(--u)));
 }
 
 .tile {
   flex: none;
+  align-self: flex-start;
   display: grid;
   place-items: center;
   width: max(40px, calc(60 * var(--u)));
   height: max(40px, calc(60 * var(--u)));
   border-radius: max(7px, calc(9 * var(--u)));
   background: rgba(0, 0, 0, 0.08);
+  color: var(--ink);
 }
 
-.tile img {
+.tile img,
+.tile svg {
   width: 62%;
   height: auto;
 }
 
-.venueBody {
+.detailBody {
+  flex: 1 1 200px;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: max(4px, calc(6 * var(--u)));
 }
 
-.venueName {
+.detailTitle {
   font-family: var(--serif);
   font-size: max(24px, calc(42 * var(--u)));
   line-height: 1.1;
 }
 
-.venueAddress {
+.detailText {
   font-size: max(15px, calc(22 * var(--u)));
   line-height: 1.5;
   color: var(--ink-soft);
 }
 
-.directions {
-  align-self: flex-start;
-  margin-top: max(6px, calc(10 * var(--u)));
-}
-
-/* ---------- colour code: a line, not a box ---------- */
-.colour {
-  display: flex;
-  flex-direction: column;
-  gap: max(4px, calc(6 * var(--u)));
-}
-
-.colourLabel {
-  font-size: max(11px, calc(15 * var(--u)));
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.colourTitle {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: max(30px, calc(50 * var(--u)));
-  line-height: 1.05;
+.detail > .secondary {
+  margin-left: auto;
 }
 
 .swatches {
   list-style: none;
-  margin: max(10px, calc(14 * var(--u))) 0 0;
+  margin: max(8px, calc(12 * var(--u))) 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -342,6 +287,47 @@
 .swatchName {
   font-size: max(13.5px, calc(18 * var(--u)));
   color: var(--ink-soft);
+}
+
+/* on phones the names sit under the circles so all four fit on one line */
+@container (max-width: 480px) {
+  .swatches {
+    gap: 10px 12px;
+  }
+
+  .swatches li {
+    flex-direction: column;
+    gap: 5px;
+    min-width: 46px;
+  }
+}
+
+/* ---------- blessings, as on the printed card ---------- */
+.blessings {
+  margin-top: max(30px, calc(60 * var(--u)));
+  text-align: center;
+}
+
+.blessingsLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: max(8px, calc(12 * var(--u)));
+  font-weight: 500;
+  font-size: max(15px, calc(24 * var(--u)));
+  line-height: 1.4;
+}
+
+.blessingsLabel img {
+  width: max(36px, calc(66 * var(--u)));
+  height: auto;
+}
+
+.blessingsName {
+  margin-top: max(4px, calc(8 * var(--u))) !important;
+  font-family: var(--serif);
+  font-size: max(32px, calc(56 * var(--u)));
+  line-height: 1.05;
 }
 
 .bottomOrnament {

@@ -1,8 +1,29 @@
+import type { Host } from "@/lib/guests";
+import { INVITATION } from "@/lib/site";
 import { Amp } from "./Amp";
 import { Ornament, Sheet, Strip } from "./Sheet";
 import v from "./invitation.module.css";
 
-export function InvitationPage() {
+type Person = (typeof INVITATION)["bride"]["first"];
+
+function PersonBlock({ person }: { person: Person }) {
+  return (
+    <div className={v.person}>
+      <p className={v.name}>
+        <span className={v.honorific}>{person.honorific}</span> <span>{person.name}</span>
+      </p>
+      {person.lines.map((line) => (
+        <p key={line.text} className={line.kind === "parents" ? v.parentsOf : v.lineage}>
+          {line.text}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+/** The formal card, sent by Sneha's parents ("bride") or by Sudhanva's parents ("groom"). */
+export function InvitationPage({ host }: { host: Host }) {
+  const card = INVITATION[host];
   return (
     <Sheet id="invitation" label="The invitation" className={v.page}>
       <Strip left="Thursday, 26 November, 2026" folio="A2" right="Kochi, Kerala" />
@@ -13,27 +34,19 @@ export function InvitationPage() {
 
       <div className={v.hosts}>
         <p className={v.parents}>
-          <span>Smt. M. Preetha</span>
+          <span>{card.hosts[0]}</span>
           <Amp className={v.amp} />
-          <span>Sri M. Rajesh</span>
+          <span>{card.hosts[1]}</span>
         </p>
-        <p className={v.address}>(MLA Road, Udayamperoor)</p>
+        <p className={v.address}>{card.home}</p>
       </div>
 
       <p className={v.request}>
         Request the pleasure of your company, along with your family and friends, on the auspicious occasion of the
-        wedding ceremony of their beloved daughter
+        wedding ceremony of their beloved {card.child}
       </p>
 
-      <div className={v.person}>
-        <p className={v.name}>
-          <span className={v.honorific}>Chi. Sou.</span> <span>Sneha</span>
-        </p>
-        <p className={v.lineage}>
-          (Granddaughter of Smt. Bhoomi Ammal &amp; Late Sri Madhusudhanan Potti, and Smt. Leelavathi Ammal &amp; Late
-          Sri Rajagopala Kukkilaya)
-        </p>
-      </div>
+      <PersonBlock person={card.first} />
 
       <div className={v.with} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -44,13 +57,7 @@ export function InvitationPage() {
       </div>
       <p className="sr-only">with</p>
 
-      <div className={v.person}>
-        <p className={v.name}>
-          <span className={v.honorific}>Chi.</span> <span>Sudhanva Acharya</span>
-        </p>
-        <p className={v.parentsOf}>(Son of Smt. Ambuja &amp; Sri. Muralidhara Acharya, Berke House, Sanoor)</p>
-        <p className={v.lineage}>(Grandson of Late Smt. Ratnavathi &amp; Late Shri. Madhava Acharya, Sanoor)</p>
-      </div>
+      <PersonBlock person={card.second} />
 
       <Ornament flip className={v.bottomOrnament} />
     </Sheet>

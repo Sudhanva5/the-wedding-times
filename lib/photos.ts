@@ -27,21 +27,13 @@ function captionFrom(file: string) {
   return words ? words[0].toUpperCase() + words.slice(1) : "";
 }
 
-const url = (file: string) => `/${FOLDER}/${encodeURIComponent(file)}`;
-
-export function ourPhotos() {
-  const all = files();
-  const named = (name: string) => all.find((f) => f.replace(IMAGE, "").toLowerCase() === name);
-  const bride = named("sneha");
-  const groom = named("sudhanva");
-  const gallery: MediaItem[] = all
-    .filter((f) => f !== bride && f !== groom)
-    .map((f) => ({ type: "image", src: url(f), alt: "Sneha and Sudhanva", caption: captionFrom(f) }));
-  return {
-    portraits: {
-      bride: bride ? url(bride) : "/photos/fallback/sneha.jpg",
-      groom: groom ? url(groom) : "/photos/fallback/sudhanva.jpg",
-    },
-    gallery: gallery.length ? gallery : DEFAULT_GALLERY,
-  };
+/** Photos for "In Pictures": the folder's contents, or the invite's own photos until some are added. */
+export function galleryPhotos(): MediaItem[] {
+  const gallery: MediaItem[] = files().map((f) => ({
+    type: "image",
+    src: `/${FOLDER}/${encodeURIComponent(f)}`,
+    alt: "Sneha and Sudhanva",
+    caption: captionFrom(f),
+  }));
+  return gallery.length ? gallery : DEFAULT_GALLERY;
 }

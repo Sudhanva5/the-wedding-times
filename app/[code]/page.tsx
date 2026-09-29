@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EditionPage } from "@/components/EditionPage";
 import { DEFAULT_GUEST, getGuest, isGuestCode, listGuestCodes } from "@/lib/guests";
+import { summaryFor } from "@/lib/site";
 
 type Params = { params: Promise<{ code: string }> };
 
-// Known guests are pre-rendered; an unknown or mistyped code still gets the general edition.
+// Known links are pre-rendered; an unknown or mistyped code still gets the general edition.
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
@@ -17,8 +18,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!isGuestCode(code)) return {};
   const guest = await getGuest(code);
   if (!guest) return {};
-  const title = `${guest.name}, your copy of The Wedding Times has arrived`;
-  const description = "Sneha & Sudhanva are getting married. Sangeet 25 Nov and Wedding 26 Nov in Kochi, Reception 29 Nov in Karkala.";
+  const title = guest.personal
+    ? `${guest.name}, your copy of The Wedding Times has arrived`
+    : "Your copy of The Wedding Times has arrived";
+  const description = summaryFor(guest.sangeet);
   return {
     title,
     description,
@@ -31,5 +34,5 @@ export default async function GuestEdition({ params }: Params) {
   const { code } = await params;
   if (!isGuestCode(code)) notFound();
   const guest = await getGuest(code);
-  return <EditionPage guest={guest ?? DEFAULT_GUEST} personal={Boolean(guest)} />;
+  return <EditionPage guest={guest ?? DEFAULT_GUEST} />;
 }

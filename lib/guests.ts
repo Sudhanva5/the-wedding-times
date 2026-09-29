@@ -1,39 +1,61 @@
 // Guest data access. Everything outside this file calls the async functions below,
 // so moving the list into Postgres later only means rewriting their bodies, e.g.
 //   const [row] = await db.select().from(guests).where(eq(guests.code, code));
+// Columns to carry over: code, name, copy_no, host ('bride' | 'groom'), sangeet (boolean), personal (boolean).
+
+export type Host = "bride" | "groom";
 
 export type Guest = {
-  /** Short, unguessable link code: https://<domain>/<code> */
+  /** Link code: https://<domain>/<code> */
   code: string;
-  /** Shown on the delivery tag and the front page, e.g. "Ravi Uncle & Family" */
+  /** Shown on the delivery tag and, for personal links, on the front page */
   name: string;
   /** Print-run number printed on the tag */
   copyNo: number;
+  /** Whose parents send the invitation: Sneha's ("bride") or Sudhanva's ("groom") */
+  host: Host;
+  /** false leaves the Sangeet out of the whole paper */
+  sangeet: boolean;
+  /** Personal links print the guest's name on the front page; shared family links don't */
+  personal: boolean;
 };
 
-// Sample guests until the Postgres table exists.
-const SAMPLE_GUESTS: Guest[] = [
-  { code: "k7m2q", name: "Ravi Uncle & Family", copyNo: 47 },
-  { code: "p3xw8", name: "Ananya", copyNo: 112 },
+const SHARED = { name: "Our dear guest", copyNo: 1, personal: false } as const;
+
+// Shared links, one per version, for family groups and broadcasts.
+const EDITIONS: Guest[] = [
+  { ...SHARED, code: "sneha", host: "bride", sangeet: true },
+  { ...SHARED, code: "sudhanva", host: "groom", sangeet: true },
+  { ...SHARED, code: "sneha-wedding", host: "bride", sangeet: false },
+  { ...SHARED, code: "sudhanva-wedding", host: "groom", sangeet: false },
 ];
 
-const CODE_SHAPE = /^[a-z0-9]{3,16}$/i;
+// Personal links (sample guests until the Postgres table exists). Codes should be short and random.
+const PEOPLE: Guest[] = [
+  { code: "k7m2q", name: "Ravi Uncle & Family", copyNo: 47, host: "bride", sangeet: true, personal: true },
+  { code: "p3xw8", name: "Ananya", copyNo: 112, host: "groom", sangeet: false, personal: true },
+];
 
-/** True for anything shaped like a guest link code, known or not. */
+const ALL = [...EDITIONS, ...PEOPLE];
+
+const CODE_SHAPE = /^[a-z0-9](?:[a-z0-9-]{1,30})[a-z0-9]$/i;
+
+/** True for anything shaped like a link code, known or not. */
 export function isGuestCode(code: string | undefined): code is string {
   return Boolean(code && CODE_SHAPE.test(code));
 }
 
-export const DEFAULT_GUEST: Guest = { code: "", name: "Our dear guest", copyNo: 1 };
+/** The general edition at "/" and for unknown codes: Sneha's parents inviting, with the Sangeet. */
+export const DEFAULT_GUEST: Guest = { ...SHARED, code: "", host: "bride", sangeet: true };
 
 export async function getGuest(code: string | undefined): Promise<Guest | undefined> {
   if (!code) return undefined;
   const normalised = code.trim().toLowerCase();
-  return SAMPLE_GUESTS.find((g) => g.code === normalised);
+  return ALL.find((g) => g.code === normalised);
 }
 
 export async function listGuestCodes(): Promise<string[]> {
-  return SAMPLE_GUESTS.map((g) => g.code);
+  return ALL.map((g) => g.code);
 }
 
 export function copyNumber(n: number) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { Delivery, type DeliveryHandle } from "./Delivery";
 import { MistFront, Scenes } from "./Scenes";
@@ -8,8 +8,9 @@ import ed from "./edition.module.css";
 
 type Stage = "sealed" | "opening" | "open";
 
-// the Pixabay recording is mastered loud, so it sits lower
-const MUSIC_VOLUME = 0.3;
+const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+const MUSIC_VOLUME = 0.42;
 
 type Props = {
   guestName: string;
@@ -18,6 +19,8 @@ type Props = {
   audioSrc: string;
   /** seconds; the track restarts here with a short crossfade */
   audioLoopEnd?: number;
+  /** shown under the music note on the delivery screen */
+  musicCredit?: string;
   front: React.ReactNode;
   children: React.ReactNode;
 };
@@ -151,7 +154,7 @@ function SaxIcon() {
   );
 }
 
-export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd, front, children }: Props) {
+export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd, musicCredit, front, children }: Props) {
   const [stage, setStage] = useState<Stage>("sealed");
   const root = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLDivElement>(null);
@@ -159,7 +162,7 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
   const music = useMusic(audioSrc, audioLoopEnd);
 
   // Returning guests go straight to the paper. `?replay` brings the delivery back.
-  useEffect(() => {
+  useBeforePaint(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.has("replay")) {
       try {
@@ -261,7 +264,6 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
 
       gsap.from(q("[data-rest]"), { autoAlpha: 0, y: 24, duration: 0.8, ease: "power3.out" });
       gsap.from(q("[data-sound]"), { autoAlpha: 0, scale: 0.6, duration: 0.6, delay: 0.4, ease: "back.out(2)" });
-      gsap.from(q("[data-kicker-name]"), { backgroundSize: "0% 38%", duration: 0.9, delay: 0.2, ease: "power2.inOut" });
 
       const sheets = q("[data-rest] [data-sheet]");
       gsap.set(sheets, { y: 56, autoAlpha: 0 });
@@ -311,7 +313,7 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
         <MistFront />
 
         {stage !== "open" ? (
-          <Delivery ref={delivery} guestName={guestName} copyNo={copyNo} hasMusic={music.available} onOpen={open} />
+          <Delivery ref={delivery} guestName={guestName} copyNo={copyNo} hasMusic={music.available} musicCredit={musicCredit} onOpen={open} />
         ) : null}
 
         {stage === "open" && music.available ? (

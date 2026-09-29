@@ -1,10 +1,9 @@
 import { Fragment } from "react";
 import { copyNumber, type Guest } from "@/lib/guests";
-import { ourPhotos } from "@/lib/photos";
-import { AUDIO, CHAPTERS, SAVE_THE_DATE, STORY_ARRIVAL } from "@/lib/site";
+import { galleryPhotos } from "@/lib/photos";
+import { AUDIO, chaptersFor, dateRangeFor, SAVE_THE_DATE, STORY_ARRIVAL } from "@/lib/site";
 import { Arrival } from "./Arrival";
 import { ChapterPage } from "./ChapterPage";
-import { CouplePage } from "./CouplePage";
 import { Edition } from "./Edition";
 import { Finale } from "./Finale";
 import { FrontPage } from "./FrontPage";
@@ -12,8 +11,8 @@ import { InPictures } from "./InPictures";
 import { InvitationPage } from "./InvitationPage";
 import { StoryPage } from "./StoryPage";
 
-export function EditionPage({ guest, personal }: { guest: Guest; personal: boolean }) {
-  const photos = ourPhotos();
+/** One copy of the paper. The guest decides who is inviting and whether the Sangeet is in it. */
+export function EditionPage({ guest }: { guest: Guest }) {
   return (
     <Edition
       guestName={guest.name}
@@ -21,19 +20,19 @@ export function EditionPage({ guest, personal }: { guest: Guest; personal: boole
       storageKey={`wt:opened:${guest.code || "public"}`}
       audioSrc={AUDIO.src}
       audioLoopEnd={AUDIO.loopEnd}
-      front={<FrontPage guestName={personal ? guest.name : undefined} />}
+      musicCredit={AUDIO.credit}
+      front={<FrontPage guestName={guest.personal ? guest.name : undefined} dateRange={dateRangeFor(guest.sangeet)} />}
     >
-      <InvitationPage />
-      {CHAPTERS.map((chapter) => (
+      <InvitationPage host={guest.host} />
+      {chaptersFor(guest.sangeet).map((chapter) => (
         <Fragment key={chapter.id}>
           <Arrival id={chapter.id} sign={chapter.arrival} />
           <ChapterPage chapter={chapter} />
         </Fragment>
       ))}
       <Arrival id="story" sign={STORY_ARRIVAL} />
-      <CouplePage portraits={photos.portraits} />
       <StoryPage />
-      <InPictures items={[...photos.gallery, SAVE_THE_DATE]} />
+      <InPictures items={[...galleryPhotos(), SAVE_THE_DATE]} />
       <Finale />
     </Edition>
   );

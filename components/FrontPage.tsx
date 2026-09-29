@@ -3,7 +3,7 @@ import { Amp } from "./Amp";
 import { Sheet } from "./Sheet";
 import f from "./front.module.css";
 
-export function FrontPage({ guestName }: { guestName?: string }) {
+export function FrontPage({ guestName, dateRange }: { guestName?: string; dateRange: string }) {
   return (
     <Sheet id="front" label="Front page">
       <header className={f.masthead}>
@@ -14,7 +14,7 @@ export function FrontPage({ guestName }: { guestName?: string }) {
         </h1>
         <div className={f.dateline}>
           <span>Kochi &amp; Karkala</span>
-          <span>25 to 29 November, 2026</span>
+          <span>{dateRange}</span>
           <span className={f.forever}>Forever &amp; Always</span>
         </div>
       </header>

@@ -65,14 +65,6 @@
   color: var(--ink);
   font-weight: 700;
   font-style: normal;
-  padding: 0 0.12em;
-  /* highlighter swipe under the guest's name */
-  background-image: linear-gradient(rgba(201, 162, 74, 0.42), rgba(201, 162, 74, 0.42));
-  background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 100% 38%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 .headline {
@@ -134,13 +126,15 @@
 
 
 /* ---------- display type: Instrument Serif ---------- */
-/* bold, condensed, all caps: a proper front-page headline */
+/* bold, condensed, all caps, set to run the full width of the column like a real banner headline.
+   The line measures 7.67em in this cut of Instrument Sans, so the column width / 7.72 fills it. */
 .headline {
+  padding-inline: 0;
   font-family: var(--sans);
   font-weight: 700;
   font-stretch: 80%;
   font-variation-settings: "wdth" 80;
-  font-size: calc(80 * var(--u));
+  font-size: calc((100cqi - 2 * max(16px, calc(45 * var(--u)))) / 7.72);
   letter-spacing: -0.012em;
   line-height: 1.06;
 }

@@ -24,11 +24,18 @@
   /* where the two strands of twine cross, as a share of the roll */
   --knot-x: 49.05%;
   --knot-y: 60.5%;
+  /* the seal sits a little above the crossing so it looks centred on the roll */
+  --seal-y: 52%;
   width: var(--paper-w);
   display: flex;
   flex-direction: column;
   align-items: center;
   transform: translateY(-2vh);
+}
+
+/* server-rendered markup stays hidden until GSAP has placed everything at its starting point */
+.stage:not([data-ready]) .group {
+  visibility: hidden;
 }
 
 /* ---------- heading ---------- */
@@ -108,7 +115,7 @@
   position: absolute;
   left: 7%;
   right: 6%;
-  top: 50%;
+  top: 45.5%;
   height: 52%;
   transform: translateY(-50%);
   display: flex;
@@ -209,7 +216,7 @@
   position: absolute;
   z-index: 3;
   left: var(--knot-x);
-  top: var(--knot-y);
+  top: var(--seal-y);
   width: var(--seal-w);
   aspect-ratio: 1;
   transform: translate(-50%, -50%) rotate(-8deg);
@@ -271,12 +278,26 @@
 }
 
 .music {
-  font-size: 14px;
-  color: rgba(251, 243, 228, 0.78);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
 
-.music::before {
+.musicLine {
+  font-size: 14px;
+  color: rgba(251, 243, 228, 0.78);
+}
+
+.musicLine::before {
   content: "\266A";
   margin-right: 6px;
+}
+
+.musicCredit {
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: rgba(251, 243, 228, 0.46);
 }

@@ -13,6 +13,7 @@ type Props = {
   guestName: string;
   copyNo: string;
   hasMusic: boolean;
+  musicCredit?: string;
   onOpen: () => void;
 };
 
@@ -29,7 +30,7 @@ function nameScale(name: string) {
 
 const TAG_TILT = -7;
 
-export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ guestName, copyNo, hasMusic, onOpen }, ref) {
+export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ guestName, copyNo, hasMusic, musicCredit, onOpen }, ref) {
   const scope = useRef<HTMLDivElement>(null);
   const intro = useRef<gsap.core.Timeline | null>(null);
   const idle = useRef<gsap.core.Tween | null>(null);
@@ -38,8 +39,9 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
   const { contextSafe } = useGSAP(
     () => {
       const q = gsap.utils.selector(scope);
+      const ready = () => scope.current?.setAttribute("data-ready", "");
       gsap.set(q("[data-tag]"), { rotation: TAG_TILT, transformOrigin: "50% 0%" });
-      if (prefersReducedMotion()) return;
+      if (prefersReducedMotion()) return ready();
 
       const split = SplitText.create(q("[data-kicker]"), { type: "words", aria: "none" });
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -53,6 +55,8 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
           idle.current = gsap.to(q("[data-pill]"), { opacity: 0.7, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: -1 });
         });
       intro.current = tl;
+      // Everything now sits at its starting point, so the scene can show without a flash.
+      ready();
     },
     { scope },
   );
@@ -124,11 +128,14 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
           .to(q("[data-print]"), { autoAlpha: 0, duration: 0.3 }, ">-0.05");
 
         // 2. Lift the roll to the top edge of the page while the tag is still falling.
-        tl.to(roll, { y: toTop, duration: 0.48, ease: "power2.inOut" }, 0.5);
+        const liftAt = 0.5;
+        const liftFor = 0.48;
+        tl.to(roll, { y: toTop, duration: liftFor, ease: "power2.inOut" }, liftAt);
 
         // 3. Unroll. The page is uncovered exactly where the roll has travelled.
         const clipAt = (share: number) => `inset(0% 0% ${((1 - share) * 100).toFixed(3)}% 0%)`;
-        tl.addLabel("unroll", ">")
+        // start unrolling the moment the lift ends (the falling crumbs keep going in the background)
+        tl.addLabel("unroll", liftAt + liftFor)
           .set(q("[data-shade]"), { autoAlpha: 1 }, "unroll")
           .fromTo(
             sheet,
@@ -217,7 +224,12 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
           <span data-pill className={d.pill}>
             Tap the seal to open
           </span>
-          {hasMusic ? <span className={d.music}>Soft nadaswaram will play</span> : null}
+          {hasMusic ? (
+            <span className={d.music}>
+              <span className={d.musicLine}>Soft nadaswaram will play</span>
+              {musicCredit ? <span className={d.musicCredit}>{musicCredit}</span> : null}
+            </span>
+          ) : null}
         </div>
       </div>
     </div>

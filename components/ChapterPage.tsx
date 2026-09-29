@@ -4,7 +4,7 @@ import { CalendarButton, type CalendarOption } from "./CalendarButton";
 import { Ornament, Sheet, Strip } from "./Sheet";
 import c from "./chapter.module.css";
 
-/** Calendar page on the left (full height), event, day and time on the right */
+/** Calendar page on the left (the only box), event, day and time beside it */
 function DateCard({ event }: { event: WeddingEvent }) {
   return (
     <div className={c.dateCard}>
@@ -34,40 +34,48 @@ function calendarOptions(chapter: Chapter): CalendarOption[] {
       href: googleCalendarUrl(e),
       external: true,
     })),
-    { label: several ? "Both · Apple or Outlook" : "Apple or Outlook", href: `/calendar/${chapter.id}` },
+    {
+      label: several ? "Both · Apple or Outlook" : "Apple or Outlook",
+      href: `/calendar/${several ? chapter.id : chapter.events[0].id}`,
+    },
   ];
+}
+
+function Icon({ name }: { name: "pin" | "palette" }) {
+  if (name === "pin") {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src="/ornaments/icon-pin.svg" alt="" width={40} height={40} />;
+  }
+  // Palette from Lucide (ISC)
+  return (
+    <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7">
+        <path d="M12 22a1 1 0 0 1 0-20a10 9 0 0 1 10 9a5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" />
+        <circle cx="13.5" cy="6.5" r=".6" fill="currentColor" />
+        <circle cx="17.5" cy="10.5" r=".6" fill="currentColor" />
+        <circle cx="6.5" cy="12.5" r=".6" fill="currentColor" />
+        <circle cx="8.5" cy="7.5" r=".6" fill="currentColor" />
+      </g>
+    </svg>
+  );
 }
 
 function Location({ venue }: { venue: Venue }) {
   return (
-    <section className={c.location} aria-label="Venue">
-      {venue.embedUrl ? (
-        <div className={c.map}>
-          <iframe
-            src={venue.embedUrl}
-            title={`Map showing ${venue.name}`}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
-        </div>
-      ) : null}
-      <div className={c.venueRow}>
-        <span className={c.tile} aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/ornaments/icon-pin.svg" alt="" width={40} height={40} />
-        </span>
-        <div className={c.venueBody}>
-          <p className={c.venueName}>{venue.name}</p>
-          <p className={c.venueAddress}>{venue.address}</p>
-          <a className={c.directions} href={venue.mapsUrl} target="_blank" rel="noopener noreferrer">
-            Get directions
-            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-              <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </a>
-        </div>
+    <section className={c.detail} aria-label="Venue">
+      <span className={c.tile} aria-hidden="true">
+        <Icon name="pin" />
+      </span>
+      <div className={c.detailBody}>
+        <p className={c.detailTitle}>{venue.name}</p>
+        <p className={c.detailText}>{venue.address}</p>
       </div>
+      <a className={c.secondary} href={venue.mapsUrl} target="_blank" rel="noopener noreferrer">
+        Get directions
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+          <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </a>
     </section>
   );
 }
@@ -75,18 +83,23 @@ function Location({ venue }: { venue: Venue }) {
 function ColourCode({ event }: { event: WeddingEvent }) {
   if (!event.dress) return null;
   return (
-    <div className={c.colour}>
-      <p className={c.colourLabel}>Colour code for {event.title}</p>
-      <p className={c.colourTitle}>{event.dress.title}</p>
-      <ul className={c.swatches} aria-label={`${event.dress.title} colours`} data-swatches>
-        {event.dress.swatches.map((s) => (
-          <li key={s.name}>
-            <span data-swatch className={c.swatch} style={{ background: s.hex }} aria-hidden="true" />
-            <span className={c.swatchName}>{s.name}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <section className={c.detail} aria-label={`Colour code for ${event.title}`}>
+      <span className={c.tile} aria-hidden="true">
+        <Icon name="palette" />
+      </span>
+      <div className={c.detailBody}>
+        <p className={c.detailTitle}>{event.dress.title}</p>
+        <p className={c.detailText}>Colour code for {event.title}</p>
+        <ul className={c.swatches} aria-label={`${event.dress.title} colours`} data-swatches>
+          {event.dress.swatches.map((s) => (
+            <li key={s.name}>
+              <span data-swatch className={c.swatch} style={{ background: s.hex }} aria-hidden="true" />
+              <span className={c.swatchName}>{s.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
@@ -107,7 +120,9 @@ export function ChapterPage({ chapter }: { chapter: Chapter }) {
               <DateCard key={e.id} event={e} />
             ))}
           </div>
-          <CalendarButton options={calendarOptions(chapter)} />
+          <div className={c.ctaRow}>
+            <CalendarButton options={calendarOptions(chapter)} align="end" />
+          </div>
         </>
       ) : (
         <div className={c.dateRow}>
@@ -119,13 +134,24 @@ export function ChapterPage({ chapter }: { chapter: Chapter }) {
       <hr className={c.divider} />
       <Location venue={chapter.venue} />
 
-      {dressed.length ? (
-        <>
+      {dressed.map((e) => (
+        <div key={e.id}>
           <hr className={c.divider} />
-          {dressed.map((e) => (
-            <ColourCode key={e.id} event={e} />
-          ))}
-        </>
+          <ColourCode event={e} />
+        </div>
+      ))}
+
+      {chapter.blessings ? (
+        <div className={c.blessings}>
+          <p className={c.blessingsLabel}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/ornaments/line-left.svg" alt="" width={66} height={12} />
+            <span>{chapter.blessings.label}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/ornaments/line-right.svg" alt="" width={66} height={12} />
+          </p>
+          <p className={c.blessingsName}>{chapter.blessings.name}</p>
+        </div>
       ) : null}
 
       <Ornament flip className={c.bottomOrnament} />
