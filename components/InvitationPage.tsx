@@ -26,7 +26,7 @@ export function InvitationPage({ host }: { host: Host }) {
   const card = INVITATION[host];
   return (
     <Sheet id="invitation" label="The invitation" className={v.page}>
-      <Strip left="Thursday, 26 November, 2026" folio="A2" right="Kochi, Kerala" />
+      <Strip left="Thursday, 26 November, 2026" right="Kochi, Kerala" />
 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/ornaments/ganesh.svg" alt="" width={85} height={110} className={v.ganesh} />

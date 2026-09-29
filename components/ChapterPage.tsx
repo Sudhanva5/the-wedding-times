@@ -108,7 +108,7 @@ export function ChapterPage({ chapter }: { chapter: Chapter }) {
   const dressed = chapter.events.filter((e) => e.dress);
   return (
     <Sheet id={chapter.id} label={`${chapter.title}, ${chapter.place}`} className={c.page}>
-      <Strip left={chapter.dates} folio={chapter.page} right={chapter.place} />
+      <Strip left={chapter.dates} right={chapter.place} />
       <Ornament className={c.topOrnament} />
       <p className={c.kicker}>{chapter.kicker}</p>
       <h2 className={c.title}>{chapter.title}</h2>
@@ -141,16 +141,16 @@ export function ChapterPage({ chapter }: { chapter: Chapter }) {
         </div>
       ))}
 
-      {chapter.blessings ? (
-        <div className={c.blessings}>
-          <p className={c.blessingsLabel}>
+      {chapter.bestWishes ? (
+        <div className={c.wishes}>
+          <p className={c.wishesLabel}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/ornaments/line-left.svg" alt="" width={66} height={12} />
-            <span>{chapter.blessings.label}</span>
+            <span>{chapter.bestWishes.label}</span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/ornaments/line-right.svg" alt="" width={66} height={12} />
           </p>
-          <p className={c.blessingsName}>{chapter.blessings.name}</p>
+          <p className={c.wishesName}>{chapter.bestWishes.name}</p>
         </div>
       ) : null}
 

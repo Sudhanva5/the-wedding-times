@@ -91,12 +91,16 @@
   text-wrap: balance;
 }
 
+.keep {
+  white-space: nowrap;
+}
+
 .heart {
   display: inline-block;
   width: 0.56em;
   height: auto;
   vertical-align: -0.06em;
-  margin: 0 0.04em;
+  margin-left: 0.16em;
 }
 
 .body {

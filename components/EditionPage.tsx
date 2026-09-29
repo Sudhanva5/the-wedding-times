@@ -23,7 +23,7 @@ export function EditionPage({ guest }: { guest: Guest }) {
       front={<FrontPage guestName={guest.personal ? guest.name : undefined} dateRange={dateRangeFor(guest.sangeet)} />}
     >
       <InvitationPage host={guest.host} />
-      {chaptersFor(guest.sangeet).map((chapter) => (
+      {chaptersFor({ sangeet: guest.sangeet, host: guest.host }).map((chapter) => (
         <Fragment key={chapter.id}>
           <Arrival id={chapter.id} sign={chapter.arrival} />
           <ChapterPage chapter={chapter} />

@@ -18,11 +18,10 @@ export function Sheet({
   );
 }
 
-export function Strip({ left, right, folio }: { left: string; right: string; folio?: string }) {
+export function Strip({ left, right }: { left: string; right: string }) {
   return (
     <div className={s.strip}>
       <span>{left}</span>
-      {folio ? <span className={s.folio}>{folio}</span> : null}
       <span>{right}</span>
     </div>
   );

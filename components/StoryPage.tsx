@@ -7,7 +7,7 @@ export function StoryPage() {
   const first = STORY.first.body;
   return (
     <Sheet id="story" label="Our story" className={st.page}>
-      <Strip left="Thursday, 26 November, 2026" folio="A6" right="Kochi, Kerala" />
+      <Strip left="Thursday, 26 November, 2026" right="Kochi, Kerala" />
       <Ornament className={st.topOrnament} />
       <p className={st.kicker}>Our story</p>
 
@@ -44,9 +44,13 @@ export function StoryPage() {
         </figure>
         <div className={st.text}>
           <h2 className={st.heading}>
-            Became a Love{" "}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/ornaments/heart.svg" alt="" width={33} height={39} className={st.heart} /> we chose
+            Became a Love we{" "}
+            {/* the heart rides with "chose" so it can never start a line on its own */}
+            <span className={st.keep}>
+              chose
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/ornaments/heart.svg" alt="" width={33} height={39} className={st.heart} />
+            </span>
           </h2>
           <p className={st.body}>{STORY.second.body}</p>
         </div>

@@ -37,7 +37,6 @@ export type ArrivalSign = {
 
 export type Chapter = {
   id: "kochi" | "karkala";
-  page: string;
   place: string;
   dates: string;
   kicker: string;
@@ -46,8 +45,8 @@ export type Chapter = {
   events: WeddingEvent[];
   /** The sign that appears in the mist on the way into this chapter */
   arrival: ArrivalSign;
-  /** A short line of blessings at the foot of the page */
-  blessings?: { label: string; name: string };
+  /** "With Best Wishes From" line at the foot of the page, as on the printed card */
+  bestWishes?: { label: string; name: string };
 };
 
 const TEMPLE: Venue = {
@@ -122,7 +121,6 @@ const RECEPTION: WeddingEvent = {
 export const CHAPTERS: Chapter[] = [
   {
     id: "kochi",
-    page: "A3",
     place: "Kochi, Kerala",
     dates: "25 & 26 November, 2026",
     kicker: "The Kochi edition",
@@ -135,11 +133,10 @@ export const CHAPTERS: Chapter[] = [
       native: [{ text: "കൊച്ചിയിലേക്ക് സ്വാഗതം", lang: "ml" }],
       line: "Sangeet & Wedding · 25 & 26 Nov",
     },
-    blessings: { label: "Blessings from", name: "Roshan R" },
+    bestWishes: { label: "With Best Wishes From", name: "Roshan R" },
   },
   {
     id: "karkala",
-    page: "A4",
     place: "Karkala, Karnataka",
     dates: "Sunday, 29 November, 2026",
     kicker: "The Karkala edition",
@@ -157,14 +154,24 @@ export const CHAPTERS: Chapter[] = [
 
 export const EVENTS: WeddingEvent[] = [SANGEET, WEDDING, RECEPTION];
 
-/** Guests who aren't invited to the Sangeet get a Kochi edition with only the Wedding in it. */
-export function chaptersFor(sangeet: boolean): Chapter[] {
-  if (sangeet) return CHAPTERS;
-  return CHAPTERS.map((c) =>
-    c.id !== "kochi"
-      ? c
-      : { ...c, dates: "Thursday, 26 November, 2026", title: "Wedding", events: [WEDDING], arrival: { ...c.arrival, line: "Wedding · 26 Nov" } },
-  );
+/**
+ * The chapters for one copy of the paper.
+ * - No Sangeet: the Kochi edition carries only the Wedding.
+ * - Sudhanva's parents inviting ("groom"): no "With Best Wishes From" line (that's from Sneha's side).
+ */
+export function chaptersFor({ sangeet, host }: { sangeet: boolean; host: "bride" | "groom" }): Chapter[] {
+  return CHAPTERS.map((c) => {
+    if (c.id !== "kochi") return c;
+    const kochi: Chapter = host === "groom" ? { ...c, bestWishes: undefined } : c;
+    if (sangeet) return kochi;
+    return {
+      ...kochi,
+      dates: "Thursday, 26 November, 2026",
+      title: "Wedding",
+      events: [WEDDING],
+      arrival: { ...kochi.arrival, line: "Wedding · 26 Nov" },
+    };
+  });
 }
 
 export function dateRangeFor(sangeet: boolean) {
@@ -206,7 +213,7 @@ export const INVITATION: Record<"bride" | "groom", Invitation> = {
       honorific: "Chi.",
       name: "Sudhanva Acharya",
       lines: [
-        { text: "(Son of Smt. Ambuja & Sri. Muralidhara Acharya, Berke House, Sanoor)", kind: "parents" },
+        { text: "(Son of Smt.\u00a0Ambuja & Sri.\u00a0Muralidhara Acharya, Berke House, Sanoor)", kind: "parents" },
         { text: SUDHANVA_LINEAGE, kind: "lineage" },
       ],
     },
@@ -220,7 +227,7 @@ export const INVITATION: Record<"bride" | "groom", Invitation> = {
       honorific: "Chi. Sou.",
       name: "Sneha",
       lines: [
-        { text: "(Daughter of Smt. M. Preetha & Sri M. Rajesh, MLA Road, Udayamperoor)", kind: "parents" },
+        { text: "(Daughter of Smt.\u00a0M.\u00a0Preetha & Sri\u00a0M.\u00a0Rajesh, MLA Road, Udayamperoor)", kind: "parents" },
         { text: SNEHA_LINEAGE, kind: "lineage" },
       ],
     },

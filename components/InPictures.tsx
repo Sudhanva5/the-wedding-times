@@ -1,8 +1,10 @@
 "use client";
 
+import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "@/lib/gsap";
 import type { MediaItem } from "@/lib/site";
 import { Ornament, Sheet, Strip } from "./Sheet";
 import p from "./pictures.module.css";
@@ -48,8 +50,24 @@ function Slide({ item, active }: { item: MediaItem; active: boolean }) {
 }
 
 export function InPictures({ items }: { items: MediaItem[] }) {
-  const [viewportRef, embla] = useEmblaCarousel({ align: "center", containScroll: false, skipSnaps: false });
+  // Moves on every 4 seconds, loops back to the start, and only runs while the carousel is on screen.
+  const autoplay = useRef(Autoplay({ delay: 4000, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: true }));
+  const [viewportRef, embla] = useEmblaCarousel({ align: "center", loop: true, skipSnaps: false }, [autoplay.current]);
   const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const root = embla?.rootNode();
+    if (!embla || !root || prefersReducedMotion()) return;
+    const io = new IntersectionObserver(
+      ([entry]) => (entry.isIntersecting ? autoplay.current.play() : autoplay.current.stop()),
+      { threshold: 0.35 },
+    );
+    io.observe(root);
+    return () => {
+      io.disconnect();
+      autoplay.current.stop();
+    };
+  }, [embla]);
 
   useEffect(() => {
     if (!embla) return;
@@ -61,12 +79,26 @@ export function InPictures({ items }: { items: MediaItem[] }) {
     };
   }, [embla]);
 
-  const prev = useCallback(() => embla?.scrollPrev(), [embla]);
-  const next = useCallback(() => embla?.scrollNext(), [embla]);
+  // A tap on the arrows or dots restarts the 4 seconds, so the next slide never arrives too soon.
+  const prev = useCallback(() => {
+    embla?.scrollPrev();
+    autoplay.current.reset();
+  }, [embla]);
+  const next = useCallback(() => {
+    embla?.scrollNext();
+    autoplay.current.reset();
+  }, [embla]);
+  const goTo = useCallback(
+    (i: number) => {
+      embla?.scrollTo(i);
+      autoplay.current.reset();
+    },
+    [embla],
+  );
 
   return (
     <Sheet id="pictures" label="In pictures" className={p.page}>
-      <Strip left="Thursday, 26 November, 2026" folio="A7" right="Kochi, Kerala" />
+      <Strip left="Thursday, 26 November, 2026" right="Kochi, Kerala" />
       <Ornament className={p.ornament} />
       <h2 className={p.title}>In Pictures</h2>
 
@@ -90,7 +122,7 @@ export function InPictures({ items }: { items: MediaItem[] }) {
       </div>
 
       <div className={p.controls}>
-        <button type="button" className={p.arrow} onClick={prev} disabled={index === 0} aria-label="Previous photo">
+        <button type="button" className={p.arrow} onClick={prev} aria-label="Previous photo">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -104,11 +136,11 @@ export function InPictures({ items }: { items: MediaItem[] }) {
               aria-selected={i === index}
               aria-label={`Photo ${i + 1} of ${items.length}`}
               data-active={i === index || undefined}
-              onClick={() => embla?.scrollTo(i)}
+              onClick={() => goTo(i)}
             />
           ))}
         </div>
-        <button type="button" className={p.arrow} onClick={next} disabled={index === items.length - 1} aria-label="Next photo">
+        <button type="button" className={p.arrow} onClick={next} aria-label="Next photo">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
             <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
