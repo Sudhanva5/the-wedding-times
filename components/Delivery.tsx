@@ -26,7 +26,7 @@ const TAG_TILT = -7;
 export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ guestName, hasMusic, onOpen }, ref) {
   const scope = useRef<HTMLDivElement>(null);
   const intro = useRef<gsap.core.Timeline | null>(null);
-  const idle = useRef<gsap.core.Tween | null>(null);
+  const idle = useRef<gsap.core.Animation[]>([]);
 
   // Arrival: the tied roll is set down on the table, the seal settles, the tag is laid beside it.
   const { contextSafe } = useGSAP(
@@ -44,7 +44,14 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
         .from(q("[data-seal]"), { autoAlpha: 0, scale: 1.4, duration: 0.5, ease: "back.out(2.4)" }, "-=0.55")
         .from(q("[data-cta]"), { autoAlpha: 0, y: 10, duration: 0.5 }, "-=0.2")
         .call(() => {
-          idle.current = gsap.to(q("[data-pill]"), { opacity: 0.7, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: -1 });
+          idle.current = [
+            gsap.to(q("[data-pill]"), { opacity: 0.7, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: -1 }),
+            // the tag sways gently on its twine, pivoting at the knot: about 3.5 degrees each way, slowly
+            gsap
+              .timeline({ defaults: { ease: "sine.inOut" } })
+              .to(q("[data-tag]"), { rotation: TAG_TILT + 3.5, duration: 1.5, ease: "sine.out" })
+              .to(q("[data-tag]"), { rotation: TAG_TILT - 3.5, duration: 3, repeat: -1, yoyo: true }),
+          ];
         });
       intro.current = tl;
       // Everything now sits at its starting point, so the scene can show without a flash.
@@ -57,7 +64,7 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
     play: contextSafe((sheet: HTMLElement) =>
       new Promise<void>((resolve) => {
         intro.current?.progress(1).kill();
-        idle.current?.kill();
+        idle.current.forEach((a) => a.kill());
 
         const q = gsap.utils.selector(scope);
         const roll = q("[data-roll]")[0] as HTMLElement | undefined;

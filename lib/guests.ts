@@ -44,6 +44,7 @@ const PEOPLE: Guest[] = [
   { code: "vqrq8", name: "Sneha", copyNo: 105, host: "groom", sangeet: true, personal: true },
   { code: "fe9nz", name: "Preetha", copyNo: 106, host: "bride", sangeet: true, personal: true },
   { code: "8ucah", name: "Rajesh M", copyNo: 107, host: "bride", sangeet: true, personal: true },
+  { code: "f8mh6", name: "Roshan R", copyNo: 108, host: "bride", sangeet: true, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
