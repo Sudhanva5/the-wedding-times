@@ -65,14 +65,6 @@
   object-position: 50% 30%;
 }
 
-.caption {
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 0.6px solid var(--rule);
-  font-weight: 500;
-  font-size: max(15.5px, calc(22 * var(--u)));
-  line-height: 1.4;
-}
 
 
 

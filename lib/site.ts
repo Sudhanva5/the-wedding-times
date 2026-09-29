@@ -128,7 +128,7 @@ export const CHAPTERS: Chapter[] = [
     venue: TEMPLE,
     events: [SANGEET, WEDDING],
     arrival: {
-      eyebrow: "Now arriving in",
+      eyebrow: "The rituals begin in",
       place: "Kochi",
       native: [{ text: "കൊച്ചിയിലേക്ക് സ്വാഗതം", lang: "ml" }],
       line: "Sangeet & Wedding · 25 & 26 Nov",
@@ -144,7 +144,7 @@ export const CHAPTERS: Chapter[] = [
     venue: RAGHAVENDRA_MATA,
     events: [RECEPTION],
     arrival: {
-      eyebrow: "Now entering",
+      eyebrow: "The celebrations continue in",
       place: "Karnataka",
       native: [{ text: "ಕರ್ನಾಟಕಕ್ಕೆ ಸುಸ್ವಾಗತ", lang: "kn" }],
       line: "Reception in Karkala · 29 Nov",
@@ -274,14 +274,14 @@ export function storyFor(host: "bride" | "groom") {
 }
 
 export type MediaItem =
-  | { type: "image"; src: string; alt: string; caption: string }
-  | { type: "video"; src: string; poster: string; caption: string };
+  | { type: "image"; src: string; alt: string }
+  | { type: "video"; src: string; poster: string };
 
 /** Shown in "In Pictures" until photos are added to public/photos/ours */
 export const DEFAULT_GALLERY: MediaItem[] = [
-  { type: "image", src: "/photos/cover.jpg", alt: "Sneha and Sudhanva, foreheads touching, smiling", caption: "Sneha & Sudhanva" },
-  { type: "image", src: "/photos/hills.jpg", alt: "Sudhanva and Sneha hugging in the misty hills among pink flowers", caption: "From hills" },
-  { type: "image", src: "/photos/cafe.jpg", alt: "Sudhanva holding Sneha from behind in a warmly lit café", caption: "To cafés" },
+  { type: "image", src: "/photos/cover.jpg", alt: "Sneha and Sudhanva, foreheads touching, smiling" },
+  { type: "image", src: "/photos/hills.jpg", alt: "Sudhanva and Sneha hugging in the misty hills among pink flowers" },
+  { type: "image", src: "/photos/cafe.jpg", alt: "Sudhanva holding Sneha from behind in a warmly lit café" },
 ];
 
 // "wedding-music.wav" by xserra on Freesound (https://freesound.org/s/320245/), CC BY 4.0:

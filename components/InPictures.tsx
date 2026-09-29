@@ -37,20 +37,19 @@ function Slide({ item, active }: { item: MediaItem; active: boolean }) {
   return (
     <figure className={p.slide} data-active={active || undefined}>
       {frame}
-      {item.caption ? <figcaption className={p.caption}>{item.caption}</figcaption> : null}
     </figure>
   );
 }
 
 export function InPictures({ items }: { items: MediaItem[] }) {
-  // Moves on every 4 seconds, loops back to the start, and only runs while the carousel is on screen.
+  // Moves on every 2.5 seconds, loops back to the start, and only runs while the carousel is on screen.
   // Hovering pauses it on a computer. Phones fake a hover on every tap and never "leave", so they skip that.
   const autoplay = useRef<ReturnType<typeof Autoplay> | null>(null);
   if (!autoplay.current) {
     const touch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
-    autoplay.current = Autoplay({ delay: 4000, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: !touch });
+    autoplay.current = Autoplay({ delay: 2500, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: !touch });
   }
-  const [viewportRef, embla] = useEmblaCarousel({ align: "center", loop: true, skipSnaps: false }, [autoplay.current]);
+  const [viewportRef, embla] = useEmblaCarousel({ align: "center", loop: true, skipSnaps: false, duration: 20 }, [autoplay.current]);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -77,7 +76,7 @@ export function InPictures({ items }: { items: MediaItem[] }) {
     };
   }, [embla]);
 
-  // A tap on the arrows or dots restarts the 4 seconds, so the next slide never arrives too soon.
+  // A tap on the arrows or dots restarts the timer, so the next slide never arrives too soon.
   const prev = useCallback(() => {
     embla?.scrollPrev();
     autoplay.current?.reset();
