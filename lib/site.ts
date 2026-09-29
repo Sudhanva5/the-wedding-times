@@ -261,8 +261,7 @@ export const STORY = {
 
 export type MediaItem =
   | { type: "image"; src: string; alt: string; caption: string }
-  | { type: "video"; src: string; poster: string; caption: string }
-  | { type: "soon"; title: string; caption: string };
+  | { type: "video"; src: string; poster: string; caption: string };
 
 /** Shown in "In Pictures" until photos are added to public/photos/ours */
 export const DEFAULT_GALLERY: MediaItem[] = [
@@ -270,8 +269,6 @@ export const DEFAULT_GALLERY: MediaItem[] = [
   { type: "image", src: "/photos/hills.jpg", alt: "Sudhanva and Sneha hugging in the misty hills among pink flowers", caption: "From hills" },
   { type: "image", src: "/photos/cafe.jpg", alt: "Sudhanva holding Sneha from behind in a warmly lit café", caption: "To cafés" },
 ];
-
-export const SAVE_THE_DATE: MediaItem = { type: "soon", title: "The save-the-date film", caption: "Premieres here soon" };
 
 // "wedding-music.wav" by xserra on Freesound (https://freesound.org/s/320245/), CC BY 4.0:
 // two nadaswarams and thavil at a Chennai wedding. Looped at 2:49 to skip a loud passage.

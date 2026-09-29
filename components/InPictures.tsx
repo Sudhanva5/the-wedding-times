@@ -26,17 +26,10 @@ function Slide({ item, active }: { item: MediaItem; active: boolean }) {
         <Image src={item.src} alt={item.alt} fill sizes="(max-width: 660px) 82vw, 520px" className={p.media} />
       </div>
     );
-  } else if (item.type === "video") {
+  } else {
     frame = (
       <div className={p.frame}>
         <video ref={videoRef} className={p.media} src={item.src} poster={item.poster} muted loop playsInline preload="metadata" />
-      </div>
-    );
-  } else {
-    frame = (
-      <div className={`${p.frame} ${p.soon}`}>
-        <span className={p.play} aria-hidden="true" />
-        <span className={p.soonTitle}>{item.title}</span>
       </div>
     );
   }
@@ -51,7 +44,12 @@ function Slide({ item, active }: { item: MediaItem; active: boolean }) {
 
 export function InPictures({ items }: { items: MediaItem[] }) {
   // Moves on every 4 seconds, loops back to the start, and only runs while the carousel is on screen.
-  const autoplay = useRef(Autoplay({ delay: 4000, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: true }));
+  // Hovering pauses it on a computer. Phones fake a hover on every tap and never "leave", so they skip that.
+  const autoplay = useRef<ReturnType<typeof Autoplay> | null>(null);
+  if (!autoplay.current) {
+    const touch = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+    autoplay.current = Autoplay({ delay: 4000, playOnInit: false, stopOnInteraction: false, stopOnMouseEnter: !touch });
+  }
   const [viewportRef, embla] = useEmblaCarousel({ align: "center", loop: true, skipSnaps: false }, [autoplay.current]);
   const [index, setIndex] = useState(0);
 
@@ -59,13 +57,13 @@ export function InPictures({ items }: { items: MediaItem[] }) {
     const root = embla?.rootNode();
     if (!embla || !root || prefersReducedMotion()) return;
     const io = new IntersectionObserver(
-      ([entry]) => (entry.isIntersecting ? autoplay.current.play() : autoplay.current.stop()),
+      ([entry]) => (entry.isIntersecting ? autoplay.current?.play() : autoplay.current?.stop()),
       { threshold: 0.35 },
     );
     io.observe(root);
     return () => {
       io.disconnect();
-      autoplay.current.stop();
+      autoplay.current?.stop();
     };
   }, [embla]);
 
@@ -82,16 +80,16 @@ export function InPictures({ items }: { items: MediaItem[] }) {
   // A tap on the arrows or dots restarts the 4 seconds, so the next slide never arrives too soon.
   const prev = useCallback(() => {
     embla?.scrollPrev();
-    autoplay.current.reset();
+    autoplay.current?.reset();
   }, [embla]);
   const next = useCallback(() => {
     embla?.scrollNext();
-    autoplay.current.reset();
+    autoplay.current?.reset();
   }, [embla]);
   const goTo = useCallback(
     (i: number) => {
       embla?.scrollTo(i);
-      autoplay.current.reset();
+      autoplay.current?.reset();
     },
     [embla],
   );

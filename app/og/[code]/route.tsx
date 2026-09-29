@@ -69,7 +69,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={roll} width={rollW} height={rollH} alt="" style={{ position: "absolute", left: rollLeft, top: rollTop }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={wordmark} width={196} height={24} alt="" style={{ position: "absolute", left: printLeft, top: rollTop + rollH / 2 - 12, opacity: 0.9 }} />
+        <img src={wordmark} width={235} height={29} alt="" style={{ position: "absolute", left: printLeft, top: rollTop + rollH / 2 - 15, opacity: 0.9 }} />
         <div
           style={{
             position: "absolute",

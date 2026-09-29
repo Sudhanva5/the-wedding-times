@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { copyNumber, type Guest } from "@/lib/guests";
 import { galleryPhotos } from "@/lib/photos";
-import { AUDIO, chaptersFor, dateRangeFor, SAVE_THE_DATE, STORY_ARRIVAL } from "@/lib/site";
+import { AUDIO, chaptersFor, dateRangeFor, STORY_ARRIVAL } from "@/lib/site";
 import { Arrival } from "./Arrival";
 import { ChapterPage } from "./ChapterPage";
 import { Edition } from "./Edition";
@@ -31,7 +31,7 @@ export function EditionPage({ guest }: { guest: Guest }) {
       ))}
       <Arrival id="story" sign={STORY_ARRIVAL} />
       <StoryPage />
-      <InPictures items={[...galleryPhotos(), SAVE_THE_DATE]} />
+      <InPictures items={galleryPhotos()} />
       <Finale />
     </Edition>
   );
