@@ -199,14 +199,14 @@ export type Invitation = {
   second: Person;
 };
 
-const SNEHA_LINEAGE = "(Granddaughter of Smt. Bhoomi Ammal & Late Sri Madhusudhanan Potti, and Smt. Leelavathi Ammal & Late Sri Rajagopala Kukkilaya)";
+const SNEHA_LINEAGE = "(Granddaughter of Smt. Bhoomi Ammal & Late Shri Madhusudhanan Potti, and Smt. Leelavathi Ammal & Late Shri Rajagopala Kukkilaya)";
 const SUDHANVA_LINEAGE =
   "(Grandson of Late Shri.\u00a0Ramakrishna Bhat & Late Smt.\u00a0Leelavathi, and Late Smt.\u00a0Ratnavathi & Late Shri.\u00a0Madhava Acharya, Sanoor)";
 
 /** The formal invitation, from Sneha's parents ("bride") or from Sudhanva's parents ("groom"). */
 export const INVITATION: Record<"bride" | "groom", Invitation> = {
   bride: {
-    hosts: ["Smt. M. Preetha", "Sri M. Rajesh"],
+    hosts: ["Smt. M. Preetha", "Shri M. Rajesh"],
     home: "(MLA Road, Udayamperoor)",
     child: "daughter",
     first: { honorific: "Chi. Sou.", name: "Sneha", lines: [{ text: SNEHA_LINEAGE, kind: "lineage" }] },
@@ -214,13 +214,13 @@ export const INVITATION: Record<"bride" | "groom", Invitation> = {
       honorific: "Chi.",
       name: "Sudhanva Acharya",
       lines: [
-        { text: "(Son of Smt.\u00a0Ambuja & Sri.\u00a0Muralidhara Acharya, Berke House, Sanoor)", kind: "parents" },
+        { text: "(Son of Smt.\u00a0Ambuja & Shri.\u00a0Muralidhara Acharya, Berke House, Sanoor)", kind: "parents" },
         { text: SUDHANVA_LINEAGE, kind: "lineage" },
       ],
     },
   },
   groom: {
-    hosts: ["Smt. Ambuja", "Sri. Muralidhara Acharya"],
+    hosts: ["Smt. Ambuja", "Shri. Muralidhara Acharya"],
     home: "(Berke House, Sanoor)",
     child: "son",
     first: { honorific: "Chi.", name: "Sudhanva Acharya", lines: [{ text: SUDHANVA_LINEAGE, kind: "lineage" }] },
@@ -228,7 +228,7 @@ export const INVITATION: Record<"bride" | "groom", Invitation> = {
       honorific: "Chi. Sou.",
       name: "Sneha",
       lines: [
-        { text: "(Daughter of Smt.\u00a0M.\u00a0Preetha & Sri\u00a0M.\u00a0Rajesh, MLA Road, Udayamperoor)", kind: "parents" },
+        { text: "(Daughter of Smt.\u00a0M.\u00a0Preetha & Shri\u00a0M.\u00a0Rajesh, MLA Road, Udayamperoor)", kind: "parents" },
         { text: SNEHA_LINEAGE, kind: "lineage" },
       ],
     },
