@@ -11,7 +11,6 @@ export type DeliveryHandle = {
 
 type Props = {
   guestName: string;
-  copyNo: string;
   hasMusic: boolean;
   onOpen: () => void;
 };
@@ -24,7 +23,7 @@ function nameScale(name: string) {
 
 const TAG_TILT = -7;
 
-export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ guestName, copyNo, hasMusic, onOpen }, ref) {
+export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ guestName, hasMusic, onOpen }, ref) {
   const scope = useRef<HTMLDivElement>(null);
   const intro = useRef<gsap.core.Timeline | null>(null);
   const idle = useRef<gsap.core.Tween | null>(null);
@@ -170,8 +169,6 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
               <span className={d.tagName} style={{ fontSize: `calc(var(--name-base) * ${nameScale(guestName)})` }}>
                 {guestName}
               </span>
-              <span className={d.tagRule} />
-              <span className={d.tagLabel}>Copy No. {copyNo}</span>
             </div>
           </div>
 

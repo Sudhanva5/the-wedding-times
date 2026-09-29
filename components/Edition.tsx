@@ -14,7 +14,6 @@ const MUSIC_VOLUME = 0.42;
 
 type Props = {
   guestName: string;
-  copyNo: string;
   storageKey: string;
   audioSrc: string;
   /** seconds; the track restarts here with a short crossfade */
@@ -152,7 +151,7 @@ function SaxIcon() {
   );
 }
 
-export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd, front, children }: Props) {
+export function Edition({ guestName, storageKey, audioSrc, audioLoopEnd, front, children }: Props) {
   const [stage, setStage] = useState<Stage>("sealed");
   const root = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLDivElement>(null);
@@ -321,7 +320,7 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
         <MistFront />
 
         {stage !== "open" ? (
-          <Delivery ref={delivery} guestName={guestName} copyNo={copyNo} hasMusic={music.available} onOpen={open} />
+          <Delivery ref={delivery} guestName={guestName} hasMusic={music.available} onOpen={open} />
         ) : null}
 
         {stage === "open" && music.available ? (

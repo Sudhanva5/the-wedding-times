@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { copyNumber, DEFAULT_GUEST, getGuest, isGuestCode, listGuestCodes } from "@/lib/guests";
+import { DEFAULT_GUEST, getGuest, isGuestCode, listGuestCodes } from "@/lib/guests";
 
 // Personalised link preview: the tied roll with the guest's own tag, as WhatsApp and iMessage show it.
 export const dynamic = "force-static";
@@ -102,19 +102,18 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
               position: "absolute",
               left: 9,
               right: 9,
-              top: tagH * 0.465,
-              bottom: tagH * 0.06,
+              top: tagH * 0.45,
+              bottom: tagH * 0.03,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
+              justifyContent: "center",
               textAlign: "center",
               color: "#2b180c",
             }}
           >
             <div style={{ fontSize: 9, fontWeight: 700, letterSpacing: 1 }}>DELIVERED TO</div>
             <div style={{ marginTop: 5, fontFamily: "Instrument Serif", fontStyle: "italic", fontSize: nameSize, lineHeight: 1.02 }}>{guest.name}</div>
-            <div style={{ marginTop: 7, width: 60, borderTop: "1px dashed rgba(43,24,12,0.45)" }} />
-            <div style={{ marginTop: 5, fontSize: 9, fontWeight: 700, letterSpacing: 1 }}>{`COPY NO. ${copyNumber(guest.copyNo)}`}</div>
           </div>
         </div>
 

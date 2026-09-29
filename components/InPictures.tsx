@@ -95,7 +95,7 @@ export function InPictures({ items }: { items: MediaItem[] }) {
 
   return (
     <Sheet id="pictures" label="In pictures" className={p.page}>
-      <Strip left="Thursday, 26 November, 2026" right="Kochi, Kerala" />
+      <Strip left="Thursday, 26 November, 2026" right="Kochi & Karkala" />
       <Ornament className={p.ornament} />
       <h2 className={p.title}>In Pictures</h2>
 

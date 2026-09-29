@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { copyNumber, type Guest } from "@/lib/guests";
+import type { Guest } from "@/lib/guests";
 import { galleryPhotos } from "@/lib/photos";
 import { AUDIO, chaptersFor, dateRangeFor, STORY_ARRIVAL } from "@/lib/site";
 import { Arrival } from "./Arrival";
@@ -16,7 +16,6 @@ export function EditionPage({ guest }: { guest: Guest }) {
   return (
     <Edition
       guestName={guest.name}
-      copyNo={copyNumber(guest.copyNo)}
       storageKey={`wt:opened:${guest.code || "public"}`}
       audioSrc={AUDIO.src}
       audioLoopEnd={AUDIO.loopEnd}

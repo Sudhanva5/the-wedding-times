@@ -157,19 +157,19 @@
   height: auto;
 }
 
-/* the card starts at about 34% (twine above it); the eyelet ends at 43% */
+/* the card starts at about 34% (twine above it); the eyelet ends at 43%.
+   "Delivered to" and the name sit centred in the card below the eyelet. */
 .tagText {
   position: absolute;
   left: 9%;
   right: 9%;
-  top: 44.5%;
-  bottom: 6%;
+  top: 45%;
+  bottom: 3%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  gap: 5px;
-  padding-top: 3%;
+  justify-content: center;
+  gap: 6px;
   text-align: center;
   color: #2b180c;
   mix-blend-mode: multiply;
@@ -193,11 +193,6 @@
   text-wrap: balance;
 }
 
-.tagRule {
-  width: 62%;
-  border-top: 1px dashed rgba(43, 24, 12, 0.45);
-  margin: 1px 0;
-}
 
 /* ---------- wax seal, pinned where the twine crosses ---------- */
 .sealPos {

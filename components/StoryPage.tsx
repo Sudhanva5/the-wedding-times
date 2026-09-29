@@ -9,7 +9,7 @@ export function StoryPage({ host }: { host: Host }) {
   const first = STORY.first.body;
   return (
     <Sheet id="story" label="Our story" className={st.page}>
-      <Strip left="Thursday, 26 November, 2026" right="Kochi, Kerala" />
+      <Strip left="Thursday, 26 November, 2026" right="Kochi & Karkala" />
       <Ornament className={st.topOrnament} />
       <p className={st.kicker}>Our story</p>
 
