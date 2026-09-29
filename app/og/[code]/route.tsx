@@ -69,20 +69,20 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={roll} width={rollW} height={rollH} alt="" style={{ position: "absolute", left: rollLeft, top: rollTop }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={wordmark} width={235} height={29} alt="" style={{ position: "absolute", left: printLeft, top: rollTop + rollH / 2 - 15, opacity: 0.9 }} />
+        <img src={wordmark} width={252} height={31} alt="" style={{ position: "absolute", left: printLeft, top: rollTop + rollH / 2 - 16, opacity: 0.9 }} />
         <div
           style={{
             position: "absolute",
             left: printRight - 240,
             width: 240,
-            top: rollTop + rollH / 2 - 18,
+            top: rollTop + rollH / 2 - 21,
             display: "flex",
             flexDirection: "column",
             alignItems: "flex-end",
             fontFamily: "Instrument Serif",
-            fontSize: 15,
-            letterSpacing: 1,
-            lineHeight: 1.25,
+            fontSize: 18,
+            letterSpacing: 0.7,
+            lineHeight: 1.18,
             color: "#262320",
           }}
         >
