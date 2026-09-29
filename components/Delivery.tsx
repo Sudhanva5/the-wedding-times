@@ -197,7 +197,7 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
 
         <div data-cta className={d.cta}>
           <span data-pill className={d.pill}>
-            Tap the seal to open
+            Tap to reveal the invite
           </span>
           {hasMusic ? (
             <span className={d.music}>
