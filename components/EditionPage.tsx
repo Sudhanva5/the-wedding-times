@@ -30,7 +30,7 @@ export function EditionPage({ guest }: { guest: Guest }) {
         </Fragment>
       ))}
       <Arrival id="story" sign={STORY_ARRIVAL} />
-      <StoryPage />
+      <StoryPage host={guest.host} />
       <InPictures items={galleryPhotos()} />
       <Finale />
     </Edition>

@@ -1,9 +1,11 @@
 import Image from "next/image";
-import { STORY } from "@/lib/site";
+import type { Host } from "@/lib/guests";
+import { storyFor } from "@/lib/site";
 import { Ornament, Sheet, Strip } from "./Sheet";
 import st from "./story.module.css";
 
-export function StoryPage() {
+export function StoryPage({ host }: { host: Host }) {
+  const STORY = storyFor(host);
   const first = STORY.first.body;
   return (
     <Sheet id="story" label="Our story" className={st.page}>

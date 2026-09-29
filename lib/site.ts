@@ -259,6 +259,20 @@ export const STORY = {
   },
 };
 
+/** The story is told as "we"; only the Kochi visit gives away who is telling it. */
+const KOCHI_VISIT = {
+  bride: "Two weeks later, Sudhanva came to Kochi, and we finally met.",
+  groom: "Two weeks later, I went to Kochi, and Sneha and I finally met.",
+};
+
+/** Sneha's parents' versions ("bride") keep her telling; Sudhanva's parents' versions ("groom") use his. */
+export function storyFor(host: "bride" | "groom") {
+  return {
+    first: STORY.first,
+    second: { ...STORY.second, body: STORY.second.body.replace(KOCHI_VISIT.bride, KOCHI_VISIT[host]) },
+  };
+}
+
 export type MediaItem =
   | { type: "image"; src: string; alt: string; caption: string }
   | { type: "video"; src: string; poster: string; caption: string };
