@@ -30,10 +30,17 @@ const EDITIONS: Guest[] = [
   { ...SHARED, code: "sudhanva-wedding", host: "groom", sangeet: false },
 ];
 
-// Personal links (sample guests until the Postgres table exists). Codes should be short and random.
+// Personal links. Codes are short and random (no 0/o, 1/l/i).
+// host: "groom" = Sudhanva's parents invite, "bride" = Sneha's parents invite. sangeet: false leaves it out.
 const PEOPLE: Guest[] = [
+  // samples used while building the site
   { code: "k7m2q", name: "Ravi Uncle & Family", copyNo: 47, host: "bride", sangeet: true, personal: true },
   { code: "p3xw8", name: "Ananya", copyNo: 112, host: "groom", sangeet: false, personal: true },
+  // guests
+  { code: "89hej", name: "Sagar Prabhu", copyNo: 101, host: "groom", sangeet: true, personal: true },
+  { code: "dz8sw", name: "Preeta", copyNo: 102, host: "bride", sangeet: true, personal: true },
+  { code: "xb4a4", name: "Prachi", copyNo: 103, host: "groom", sangeet: false, personal: true },
+  { code: "733yp", name: "Gauri", copyNo: 104, host: "groom", sangeet: true, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
