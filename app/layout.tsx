@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif, Noto_Serif_Kannada, Noto_Serif_Malayalam } from "next/font/google";
+import { Anek_Kannada, Instrument_Sans, Instrument_Serif, Noto_Serif_Malayalam } from "next/font/google";
 import { SITE_URL } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -29,9 +29,8 @@ const malayalam = Noto_Serif_Malayalam({
   preload: false,
 });
 
-const kannada = Noto_Serif_Kannada({
+const kannada = Anek_Kannada({
   subsets: ["kannada"],
-  weight: "500",
   variable: "--font-kn",
   display: "swap",
   preload: false,

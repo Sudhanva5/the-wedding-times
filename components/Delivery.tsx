@@ -13,15 +13,9 @@ type Props = {
   guestName: string;
   copyNo: string;
   hasMusic: boolean;
-  musicCredit?: string;
   onOpen: () => void;
 };
 
-// Wax crumbs that burst out when the seal cracks. Fixed values keep server and client markup identical.
-const CRUMBS: ReadonlyArray<readonly [number, string]> = [
-  [7, "#8e1b1f"], [5, "#6d1014"], [9, "#7b1518"], [4, "#a52a2a"], [6, "#5c0d10"], [8, "#8e1b1f"],
-  [5, "#7b1518"], [3, "#b8913f"], [6, "#6d1014"], [4, "#8e1b1f"], [7, "#5c0d10"], [3, "#c9a24a"],
-];
 
 /** The name keeps its earlier size, so it fills more of the smaller tag. */
 function nameScale(name: string) {
@@ -30,7 +24,7 @@ function nameScale(name: string) {
 
 const TAG_TILT = -7;
 
-export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ guestName, copyNo, hasMusic, musicCredit, onOpen }, ref) {
+export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ guestName, copyNo, hasMusic, onOpen }, ref) {
   const scope = useRef<HTMLDivElement>(null);
   const intro = useRef<gsap.core.Timeline | null>(null);
   const idle = useRef<gsap.core.Tween | null>(null);
@@ -45,8 +39,7 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
 
       const split = SplitText.create(q("[data-kicker]"), { type: "words", aria: "none" });
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(q("[data-eyebrow]"), { autoAlpha: 0, y: 8, duration: 0.5 }, 0.15)
-        .from(split.words, { autoAlpha: 0, yPercent: 80, duration: 0.6, stagger: 0.035 }, "<0.1")
+      tl.from(split.words, { autoAlpha: 0, yPercent: 80, duration: 0.6, stagger: 0.05 }, 0.2)
         .from(q("[data-roll]"), { autoAlpha: 0, y: -40, scale: 0.97, duration: 0.95 }, "<")
         .from(q("[data-tag]"), { autoAlpha: 0, y: -18, rotation: TAG_TILT + 5, duration: 0.8 }, "-=0.45")
         .from(q("[data-seal]"), { autoAlpha: 0, scale: 1.4, duration: 0.5, ease: "back.out(2.4)" }, "-=0.55")
@@ -83,52 +76,30 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
 
         const tl = gsap.timeline({ onComplete: resolve });
 
-        // 1. Crack the seal: a tiny press, wax crumbs burst, the halves fall, the twine slips off with the tag.
-        tl.to(q("[data-seal]"), { scale: 1.09, duration: 0.08, ease: "power1.out" })
-          .to(q("[data-seal]"), { scale: 1, duration: 0.14, ease: "power1.in" })
-          .set(q("[data-crumb]"), { autoAlpha: 1 }, "<")
-          .to(
-            q("[data-crumb]"),
-            {
-              duration: 1.1,
-              physics2D: { velocity: "random(170, 380)", angle: "random(200, 340)", gravity: 1150 },
-              rotation: "random(-200, 200)",
-              autoAlpha: 0,
-              ease: "none",
-            },
-            "<",
-          )
-          .to(
-            q('[data-half="l"]'),
-            {
-              keyframes: [
-                { xPercent: -3, yPercent: 2, rotation: -4, duration: 0.16, ease: "power1.out" },
-                { xPercent: -42, yPercent: 78, rotation: -34, autoAlpha: 0, duration: 0.56, ease: "power2.in" },
-              ],
-            },
-            "<",
-          )
-          .to(
-            q('[data-half="r"]'),
-            {
-              keyframes: [
-                { xPercent: 3, yPercent: 2, rotation: 5, duration: 0.16, ease: "power1.out" },
-                { xPercent: 44, yPercent: 88, rotation: 38, autoAlpha: 0, duration: 0.6, ease: "power2.in" },
-              ],
-            },
-            "<",
-          )
-          .to(q("[data-twine]"), { autoAlpha: 0, y: 4, duration: 0.32, ease: "power1.in" }, "<0.1")
+        // 1. The seal comes away whole: a small press, it lifts loose (its shadow grows), then drops off
+        //    the roll. The twine slips off with it and takes the tag along.
+        const seal = q("[data-seal]");
+        tl.to(seal, { scale: 0.95, duration: 0.07, ease: "power1.out" })
+          .to(seal, {
+            scale: 1.06,
+            filter: "drop-shadow(rgba(0, 0, 0, 0.32) 0px 16px 13px)",
+            duration: 0.14,
+            ease: "power2.out",
+          })
+          .addLabel("loose")
+          .to(seal, { duration: 0.95, physics2D: { velocity: 150, angle: -75, gravity: 2800 }, rotation: 68, ease: "none" }, "loose")
+          .to(seal, { autoAlpha: 0, duration: 0.22, ease: "power1.in" }, "loose+=0.55")
+          .to(q("[data-twine]"), { y: 14, autoAlpha: 0, duration: 0.35, ease: "power1.in" }, "loose+=0.02")
           .to(
             q("[data-tag]"),
             { y: () => window.innerHeight * 0.55, rotation: TAG_TILT - 18, autoAlpha: 0, duration: 0.8, ease: "power2.in" },
-            "<",
+            "loose+=0.06",
           )
-          .to([q("[data-chrome]"), q("[data-cta]")], { autoAlpha: 0, duration: 0.25 }, "<0.05")
-          .to(q("[data-print]"), { autoAlpha: 0, duration: 0.3 }, ">-0.05");
+          .to([q("[data-chrome]"), q("[data-cta]")], { autoAlpha: 0, duration: 0.25 }, "loose")
+          .to(q("[data-print]"), { autoAlpha: 0, duration: 0.3 }, "loose+=0.2");
 
         // 2. Lift the roll to the top edge of the page while the tag is still falling.
-        const liftAt = 0.5;
+        const liftAt = 0.55;
         const liftFor = 0.48;
         tl.to(roll, { y: toTop, duration: liftFor, ease: "power2.inOut" }, liftAt);
 
@@ -159,7 +130,7 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
       className={d.stage}
       role="button"
       tabIndex={0}
-      aria-label={`Open your copy of The Wedding Times, delivered to ${guestName}`}
+      aria-label={`You are personally invited. Open your invitation, delivered to ${guestName}`}
       onClick={onOpen}
       onKeyDown={(ev) => {
         if (ev.key === "Enter" || ev.key === " ") {
@@ -170,11 +141,8 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
     >
       <div className={d.group}>
         <div data-chrome className={d.heading}>
-          <p data-eyebrow className={d.eyebrow}>
-            Special delivery
-          </p>
           <p data-kicker className={d.kicker}>
-            Your copy of <em>The Wedding Times</em> has arrived
+            You are personally invited
           </p>
         </div>
 
@@ -208,15 +176,8 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
           </div>
 
           <div className={d.sealPos}>
-            <div data-seal className={d.sealPop}>
-              {CRUMBS.map(([size, color], i) => (
-                <span key={i} data-crumb className={d.crumb} style={{ width: size, height: size * 0.8, background: color }} />
-              ))}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img data-half="l" className={`${d.seal} ${d.sealLeft}`} src="/delivery/seal.webp" alt="" width={560} height={560} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img data-half="r" className={`${d.seal} ${d.sealRight}`} src="/delivery/seal.webp" alt="" width={560} height={560} />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img data-seal className={d.seal} src="/delivery/seal.webp" alt="" width={560} height={560} fetchPriority="high" />
           </div>
         </div>
 
@@ -227,7 +188,6 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
           {hasMusic ? (
             <span className={d.music}>
               <span className={d.musicLine}>Soft nadaswaram will play</span>
-              {musicCredit ? <span className={d.musicCredit}>{musicCredit}</span> : null}
             </span>
           ) : null}
         </div>

@@ -20,7 +20,6 @@ export function EditionPage({ guest }: { guest: Guest }) {
       storageKey={`wt:opened:${guest.code || "public"}`}
       audioSrc={AUDIO.src}
       audioLoopEnd={AUDIO.loopEnd}
-      musicCredit={AUDIO.credit}
       front={<FrontPage guestName={guest.personal ? guest.name : undefined} dateRange={dateRangeFor(guest.sangeet)} />}
     >
       <InvitationPage host={guest.host} />

@@ -120,8 +120,8 @@ export function ChapterPage({ chapter }: { chapter: Chapter }) {
               <DateCard key={e.id} event={e} />
             ))}
           </div>
-          <div className={c.ctaRow}>
-            <CalendarButton options={calendarOptions(chapter)} align="end" />
+          <div className={c.ctaFull}>
+            <CalendarButton options={calendarOptions(chapter)} />
           </div>
         </>
       ) : (

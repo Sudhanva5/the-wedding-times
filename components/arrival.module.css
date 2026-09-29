@@ -55,7 +55,8 @@
 }
 
 .native :lang(kn) {
-  font-family: var(--font-kn), "Noto Serif Kannada", "Kannada Sangam MN", serif;
+  font-family: var(--font-kn), "Anek Kannada", "Kannada Sangam MN", sans-serif;
+  font-weight: 500;
 }
 
 .native :lang(en) {

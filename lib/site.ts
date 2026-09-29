@@ -268,9 +268,8 @@ export const SAVE_THE_DATE: MediaItem = { type: "soon", title: "The save-the-dat
 
 // "wedding-music.wav" by xserra on Freesound (https://freesound.org/s/320245/), CC BY 4.0:
 // two nadaswarams and thavil at a Chennai wedding. Looped at 2:49 to skip a loud passage.
-// CC BY needs a visible credit, so a small line sits under "Soft nadaswaram will play".
+// Credit, kept here: "wedding-music.wav" by xserra, freesound.org/s/320245, CC BY 4.0 (trimmed).
 export const AUDIO = {
   src: "/audio/nadaswaram.mp3",
   loopEnd: 169,
-  credit: "Recording: xserra · freesound.org/s/320245 · CC BY 4.0 (trimmed)",
 };

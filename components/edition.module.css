@@ -56,10 +56,8 @@
   padding: 0;
   border: 1px solid rgba(251, 243, 228, 0.32);
   border-radius: 50%;
-  background: rgba(20, 12, 7, 0.76);
+  background: rgba(20, 12, 7, 0.88);
   color: var(--cream-on-dark);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;

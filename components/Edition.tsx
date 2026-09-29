@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, isTouch, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { Delivery, type DeliveryHandle } from "./Delivery";
 import { MistFront, Scenes } from "./Scenes";
 import ed from "./edition.module.css";
@@ -19,8 +19,6 @@ type Props = {
   audioSrc: string;
   /** seconds; the track restarts here with a short crossfade */
   audioLoopEnd?: number;
-  /** shown under the music note on the delivery screen */
-  musicCredit?: string;
   front: React.ReactNode;
   children: React.ReactNode;
 };
@@ -154,7 +152,7 @@ function SaxIcon() {
   );
 }
 
-export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd, musicCredit, front, children }: Props) {
+export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd, front, children }: Props) {
   const [stage, setStage] = useState<Stage>("sealed");
   const root = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLDivElement>(null);
@@ -223,12 +221,17 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
       const q = gsap.utils.selector(root);
       gsap.set(frontRef.current, { clearProps: "clipPath" });
       const reduced = prefersReducedMotion();
+      // Phones scroll with momentum: the journey follows the finger 1:1 and pages are simply there,
+      // instead of trailing behind the scroll and fading in late.
+      const touch = isTouch();
       const dim = q("[data-dim]");
+      const order = ["home", "kochi", "karkala", "story"];
 
-      // Home table -> Kochi temple -> (mist, entering Karnataka) -> Karkala temple
+      // Home table -> Kochi temple -> (mist, entering Karnataka) -> Karkala temple -> hearts
       q("[data-arrival]").forEach((section) => {
-        const id = (section as HTMLElement).dataset.arrival;
+        const id = (section as HTMLElement).dataset.arrival ?? "";
         const scene = q(`[data-scene="${id}"]`);
+        const prev = q(`[data-scene="${order[order.indexOf(id) - 1]}"]`);
         if (reduced) {
           ScrollTrigger.create({
             trigger: section,
@@ -244,17 +247,19 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
         gsap
           .timeline({
             defaults: { ease: "none" },
-            scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 0.6 },
+            scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: touch ? true : 0.5 },
           })
-          .fromTo(back, { autoAlpha: 0, scale: 1, xPercent: 6 }, { autoAlpha: 1, scale: 1.25, xPercent: 0, duration: 0.32, ease: "power1.inOut" }, 0.1)
-          .fromTo(fore, { autoAlpha: 0, scale: 1, xPercent: 22 }, { autoAlpha: 0.85, scale: 1.12, xPercent: 0, duration: 0.22, ease: "power1.inOut" }, 0.12)
+          .fromTo(back, { autoAlpha: 0, scale: 1, xPercent: 6 }, { autoAlpha: 1, scale: 1.2, xPercent: 0, duration: 0.32, ease: "power1.inOut" }, 0.1)
+          .fromTo(fore, { autoAlpha: 0, scale: 1, xPercent: 22 }, { autoAlpha: 0.85, scale: 1.1, xPercent: 0, duration: 0.22, ease: "power1.inOut" }, 0.12)
           .fromTo(sign, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.3)
           .fromTo(scene, { autoAlpha: 0, scale: 1.12 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "power1.out" }, 0.4)
           .fromTo(dim, { opacity: 1 }, { opacity: 0.25, duration: 0.12 }, 0.46)
           .to(sign, { autoAlpha: 0, y: -40, duration: 0.1, ease: "power2.in" }, 0.56)
-          .to(back, { autoAlpha: 0, scale: 1.6, xPercent: -8, duration: 0.3, ease: "power1.inOut" }, 0.52)
-          .to(fore, { autoAlpha: 0, scale: 1.35, xPercent: -26, duration: 0.14, ease: "power1.in" }, 0.36)
-          .to(dim, { opacity: 1, duration: 0.18 }, 0.82);
+          .to(back, { autoAlpha: 0, scale: 1.45, xPercent: -8, duration: 0.3, ease: "power1.inOut" }, 0.52)
+          .to(fore, { autoAlpha: 0, scale: 1.3, xPercent: -26, duration: 0.14, ease: "power1.in" }, 0.36)
+          .to(dim, { opacity: 1, duration: 0.18 }, 0.82)
+          // once the new place fully covers the old one, stop drawing the old one (less work while scrolling)
+          .set(prev, { autoAlpha: 0 }, 0.93);
       });
 
       if (reduced) {
@@ -262,35 +267,38 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
         return;
       }
 
-      gsap.from(q("[data-rest]"), { autoAlpha: 0, y: 24, duration: 0.8, ease: "power3.out" });
+      gsap.from(q("[data-rest]"), { autoAlpha: 0, y: 20, duration: 0.6, ease: "power2.out" });
       gsap.from(q("[data-sound]"), { autoAlpha: 0, scale: 0.6, duration: 0.6, delay: 0.4, ease: "back.out(2)" });
 
-      const sheets = q("[data-rest] [data-sheet]");
-      gsap.set(sheets, { y: 56, autoAlpha: 0 });
-      ScrollTrigger.batch(sheets, {
-        start: "top 92%",
-        once: true,
-        onEnter: (batch) => gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.12, ease: "power3.out" }),
-      });
-
-      q("[data-swatches]").forEach((list) => {
-        gsap.from(list.querySelectorAll("[data-swatch]"), {
-          scale: 0,
-          duration: 0.5,
-          stagger: 0.07,
-          ease: "back.out(2.2)",
-          scrollTrigger: { trigger: list, start: "top 90%", once: true },
+      if (!touch) {
+        // Desktop only: pages settle in as they reach the bottom edge of the window.
+        const sheets = q("[data-rest] [data-sheet]");
+        gsap.set(sheets, { y: 32, autoAlpha: 0 });
+        ScrollTrigger.batch(sheets, {
+          start: "top 97%",
+          once: true,
+          onEnter: (batch) => gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.08, ease: "power2.out", overwrite: true }),
         });
-      });
 
-      gsap.from(q("[data-finale] > *"), {
-        autoAlpha: 0,
-        y: 24,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: "power3.out",
-        scrollTrigger: { trigger: q("[data-finale]")[0], start: "top 85%", once: true },
-      });
+        q("[data-swatches]").forEach((list) => {
+          gsap.from(list.querySelectorAll("[data-swatch]"), {
+            scale: 0,
+            duration: 0.45,
+            stagger: 0.06,
+            ease: "back.out(2.2)",
+            scrollTrigger: { trigger: list, start: "top 95%", once: true },
+          });
+        });
+
+        gsap.from(q("[data-finale] > *"), {
+          autoAlpha: 0,
+          y: 20,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: "power2.out",
+          scrollTrigger: { trigger: q("[data-finale]")[0], start: "top 92%", once: true },
+        });
+      }
       ScrollTrigger.refresh();
     },
     { scope: root, dependencies: [stage], revertOnUpdate: true },
@@ -313,7 +321,7 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
         <MistFront />
 
         {stage !== "open" ? (
-          <Delivery ref={delivery} guestName={guestName} copyNo={copyNo} hasMusic={music.available} musicCredit={musicCredit} onOpen={open} />
+          <Delivery ref={delivery} guestName={guestName} copyNo={copyNo} hasMusic={music.available} onOpen={open} />
         ) : null}
 
         {stage === "open" && music.available ? (

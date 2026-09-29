@@ -62,13 +62,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={table} width={1200} height={630} alt="" style={{ position: "absolute", left: 0, top: 0 }} />
 
-        <div style={{ position: "absolute", left: 0, right: 0, top: 38, display: "flex", flexDirection: "column", alignItems: "center", color: "#fbf3e4" }}>
-          <div style={{ fontSize: 17, fontWeight: 700, letterSpacing: 6, color: "#dcbc79" }}>SPECIAL DELIVERY</div>
-          <div style={{ display: "flex", marginTop: 10, fontFamily: "Instrument Serif", fontSize: 58, lineHeight: 1.05 }}>
-            <span style={{ fontStyle: "italic" }}>Your copy of&nbsp;</span>
-            <span>The Wedding Times</span>
-            <span style={{ fontStyle: "italic" }}>&nbsp;has arrived</span>
-          </div>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 56, display: "flex", justifyContent: "center", color: "#fbf3e4", fontFamily: "Instrument Serif", fontSize: 68, lineHeight: 1.05 }}>
+          You are personally invited
         </div>
 
         {/* eslint-disable-next-line @next/next/no-img-element */}

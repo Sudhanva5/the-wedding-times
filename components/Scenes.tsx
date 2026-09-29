@@ -4,7 +4,7 @@ import s from "./scenes.module.css";
 export function Scenes() {
   return (
     <div className={s.scenes} aria-hidden="true">
-      <div className={`${s.layer} ${s.home}`} />
+      <div className={`${s.layer} ${s.home}`} data-scene="home" />
       <div className={`${s.layer} ${s.kochi}`} data-scene="kochi" />
       <div className={`${s.layer} ${s.karkala}`} data-scene="karkala" />
       <div className={`${s.layer} ${s.story}`} data-scene="story" />

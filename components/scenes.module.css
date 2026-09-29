@@ -36,7 +36,6 @@
 .story {
   visibility: hidden;
   opacity: 0;
-  will-change: opacity, transform;
 }
 
 /* The temple scenes load only once the paper has been opened */
@@ -94,13 +93,12 @@
 
 .mist {
   position: absolute;
-  inset: -18%;
+  inset: -12%;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
   visibility: hidden;
   opacity: 0;
-  will-change: opacity, transform;
 }
 
 :global([data-stage="open"]) .mistWarm {

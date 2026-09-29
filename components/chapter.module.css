@@ -121,10 +121,9 @@
 }
 
 /* ---------- CTAs sit on the right ---------- */
-.ctaRow {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: max(14px, calc(24 * var(--u)));
+/* two events: one full-width button under both date cards */
+.ctaFull {
+  margin-top: max(16px, calc(26 * var(--u)));
 }
 
 .secondary {
@@ -207,7 +206,7 @@
 .divider {
   margin: max(22px, calc(40 * var(--u))) 0;
   border: 0;
-  border-top: 0.6px solid var(--rule);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 /* ---------- detail rows: location and colour code share one layout ---------- */
