@@ -22,7 +22,6 @@ export function StoryPage({ host }: { host: Host }) {
             sizes="(max-width: 780px) 100vw, 360px"
             className={`${st.img} ${st.hills}`}
           />
-          <figcaption>{STORY.first.caption}</figcaption>
         </figure>
         <div className={st.text}>
           <h2 className={st.heading}>{STORY.first.title}</h2>
@@ -42,7 +41,6 @@ export function StoryPage({ host }: { host: Host }) {
             sizes="(max-width: 780px) 100vw, 360px"
             className={`${st.img} ${st.cafe}`}
           />
-          <figcaption>{STORY.second.caption}</figcaption>
         </figure>
         <div className={st.text}>
           <h2 className={st.heading}>
