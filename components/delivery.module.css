@@ -101,32 +101,36 @@
 /* the front page peeking out on the outside of the roll */
 .print {
   position: absolute;
-  left: 5.2%;
-  right: 6%;
-  top: 45.5%;
+  left: 0;
+  right: 0;
+  top: 50%;
   height: 52%;
   transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   mix-blend-mode: multiply;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
   pointer-events: none;
 }
 
+/* "The Wedding Times" sits centred on the paper between the rolled end (about 4.5% in)
+   and the seal's left edge (49.05% minus half the seal): midpoint 26.8% minus a quarter seal */
 .printMark {
-  width: 32.5%;
+  position: absolute;
+  left: calc(26.8% - var(--seal-w) / 4);
+  top: 50%;
+  width: 28.9%;
   height: auto;
   opacity: 0.9;
-  transform: scaleY(0.9);
+  transform: translate(-50%, -50%) scaleY(0.9);
 }
 
 /* one issue line, set in serif caps like a real masthead.
    "Wedding Special Edition" is about 10.6em wide, so 2.78% of the paper width keeps it
    clear of the seal on a phone (about 10.5px there) and lets it reach 16px on a laptop. */
 .printIssue {
-  flex: none;
+  position: absolute;
+  right: 6%;
+  top: 50%;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -138,7 +142,7 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: #262320;
-  transform: scaleY(0.94);
+  transform: translateY(-50%) scaleY(0.94);
 }
 
 /* ---------- the tag: tied to the same twine, lying on the table ---------- */
