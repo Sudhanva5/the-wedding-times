@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import e from "./event.module.css";
+import e from "./chapter.module.css";
 
 export function CalendarButton({ googleUrl, icsUrl, label }: { googleUrl: string; icsUrl: string; label: string }) {
   const [open, setOpen] = useState(false);

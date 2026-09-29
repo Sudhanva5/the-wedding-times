@@ -15,7 +15,7 @@ function DropCap({ text }: { text: string }) {
 export function StoryPage() {
   return (
     <Sheet id="story" label="Our story" className={st.page}>
-      <Strip left="Thursday, 26 November, 2026" folio="A6" right="Kochi, Kerala" />
+      <Strip left="Thursday, 26 November, 2026" folio="A5" right="Kochi, Kerala" />
 
       <div className={st.spread}>
         <figure className={`${st.photo} ${st.photoHills}`}>

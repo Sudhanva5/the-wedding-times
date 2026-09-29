@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif, Noto_Serif_Kannada, Noto_Serif_Malayalam } from "next/font/google";
 import { SITE_URL } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -15,8 +15,26 @@ const serif = Instrument_Serif({
 const sans = Instrument_Sans({
   subsets: ["latin"],
   style: ["normal", "italic"],
+  axes: ["wdth"],
   variable: "--font-sans",
   display: "swap",
+});
+
+// Welcome signs in Malayalam (Kochi) and Kannada (Karnataka); not preloaded, fetched only when shown
+const malayalam = Noto_Serif_Malayalam({
+  subsets: ["malayalam"],
+  weight: "500",
+  variable: "--font-ml",
+  display: "swap",
+  preload: false,
+});
+
+const kannada = Noto_Serif_Kannada({
+  subsets: ["kannada"],
+  weight: "500",
+  variable: "--font-kn",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -41,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${malayalam.variable} ${kannada.variable}`}>
       <head>
         <link rel="preload" as="image" href="/delivery/roll.webp" type="image/webp" />
         <link rel="preload" as="image" href="/delivery/seal.webp" type="image/webp" />
@@ -50,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <noscript>
-          <style>{`[data-front]{clip-path:none!important}[data-rest],[data-rest] [data-sheet]{visibility:visible!important;opacity:1!important;transform:none!important}[data-delivery]{display:none!important}html{overflow:auto!important}`}</style>
+          <style>{`[data-front]{clip-path:none!important}[data-rest],[data-rest] [data-sheet]{visibility:visible!important;opacity:1!important;transform:none!important}[data-delivery]{display:none!important}[data-sign]{visibility:visible!important;opacity:1!important}html{overflow:auto!important}`}</style>
         </noscript>
       </body>
     </html>

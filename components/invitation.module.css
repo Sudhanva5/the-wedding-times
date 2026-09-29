@@ -118,12 +118,39 @@
 }
 
 .name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: max(7px, calc(12 * var(--u)));
   font-family: var(--serif);
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
-  font-size: max(34px, calc(72 * var(--u)));
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  font-size: max(46px, calc(94 * var(--u)));
+  letter-spacing: -0.005em;
+  line-height: 0.96;
+}
+
+.honorific {
+  font-family: var(--sans);
+  font-size: max(11.5px, calc(16 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.lineage {
+  max-width: 40ch;
+  font-size: max(13.5px, calc(19 * var(--u)));
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.parentsOf {
+  max-width: 36ch;
+  font-size: max(15.5px, calc(24 * var(--u)));
+  line-height: 1.5;
 }
 
 .with {

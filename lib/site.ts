@@ -2,27 +2,42 @@
 // Fields marked TODO are placeholders until Sneha & Sudhanva confirm them.
 
 export type Swatch = { name: string; hex: string };
+export type Venue = { name: string; address: string; mapsUrl: string };
+export type DressCode = { title: string; note: string; swatches: Swatch[] };
 
 export type WeddingEvent = {
   id: "sangeet" | "wedding" | "reception";
-  page: string;
   title: string;
-  order: string;
   /** ISO date in IST */
   date: string;
-  dayLabel: string;
+  weekday: string;
+  day: string;
+  month: string;
   dateLabel: string;
-  place: string;
   /** 24h local IST start time, null while unconfirmed (calendar falls back to all-day) */
   start: string | null;
   durationHours: number;
   timeLabel: string;
   timeNote?: string;
-  venue: { name: string; address: string; mapsUrl: string };
-  dress: { title: string; note: string; swatches: Swatch[] };
+  venue: Venue;
+  /** Omit when there is no colour code */
+  dress?: DressCode;
 };
 
-const TEMPLE = {
+export type Chapter = {
+  id: "kochi" | "karkala";
+  page: string;
+  place: string;
+  dates: string;
+  kicker: string;
+  title: string;
+  venue: Venue;
+  events: WeddingEvent[];
+  /** The sign that appears in the mist on the way into this chapter */
+  arrival: { eyebrow: string; place: string; native: string; lang: "ml" | "kn"; line: string };
+};
+
+const TEMPLE: Venue = {
   name: "Sree Santhana Gopala Krishna Temple, Oottupura",
   address: "Muthukulangara, Eroor Road, Tripunithura, Ernakulam, Kerala",
   // TODO: swap for the exact Google Maps share link of the venue
@@ -30,98 +45,117 @@ const TEMPLE = {
     "https://www.google.com/maps/search/?api=1&query=Sree+Santhana+Gopala+Krishna+Temple+Oottupura+Eroor+Road+Tripunithura",
 };
 
-export const COUPLE = {
-  bride: "Sneha",
-  groom: "Sudhanva",
-  dateLine: "Thursday, 26 November, 2026",
-  city: "Kochi, Kerala",
+const RECEPTION_VENUE: Venue = {
+  // TODO: confirm reception venue and address
+  name: "Berke House, Sanoor",
+  address: "Sanoor, Karkala, Udupi district, Karnataka",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sanoor+Karkala+Karnataka",
 };
 
-export const EVENTS: WeddingEvent[] = [
+const SANGEET: WeddingEvent = {
+  id: "sangeet",
+  title: "Sangeet",
+  date: "2026-11-25",
+  weekday: "Wednesday",
+  day: "25",
+  month: "Nov",
+  dateLabel: "25 November, 2026",
+  start: null, // TODO: confirm start time
+  durationHours: 4,
+  timeLabel: "Evening",
+  timeNote: "Time to be announced",
+  venue: TEMPLE,
+  dress: {
+    title: "Beige & cream",
+    note: "Dress in soft shades of beige, cream and ivory.",
+    swatches: [
+      { name: "Ivory", hex: "#FBF5E6" },
+      { name: "Cream", hex: "#F0E3C8" },
+      { name: "Beige", hex: "#DCC6A0" },
+      { name: "Sand", hex: "#C6A778" },
+    ],
+  },
+};
+
+const WEDDING: WeddingEvent = {
+  id: "wedding",
+  title: "Wedding",
+  date: "2026-11-26",
+  weekday: "Thursday",
+  day: "26",
+  month: "Nov",
+  dateLabel: "26 November, 2026",
+  start: "09:31",
+  durationHours: 3,
+  timeLabel: "Muhurtham: 9:31 AM",
+  timeNote: "(Dhanur Lagnam)",
+  venue: TEMPLE,
+};
+
+const RECEPTION: WeddingEvent = {
+  id: "reception",
+  title: "Reception",
+  date: "2026-11-29",
+  weekday: "Sunday",
+  day: "29",
+  month: "Nov",
+  dateLabel: "29 November, 2026",
+  start: null, // TODO: confirm start time
+  durationHours: 4,
+  timeLabel: "Evening",
+  timeNote: "Time to be announced",
+  venue: RECEPTION_VENUE,
+  dress: {
+    title: "Colourful",
+    note: "Come in your brightest colours.",
+    swatches: [
+      { name: "Rani pink", hex: "#D11D6A" },
+      { name: "Marigold", hex: "#F2A104" },
+      { name: "Parrot green", hex: "#3E9E3F" },
+      { name: "Peacock blue", hex: "#0B6C9E" },
+      { name: "Violet", hex: "#6A3FA0" },
+    ],
+  },
+};
+
+export const CHAPTERS: Chapter[] = [
   {
-    id: "sangeet",
+    id: "kochi",
     page: "A3",
-    title: "Sangeet",
-    order: "Event 1 of 3",
-    date: "2026-11-25",
-    dayLabel: "Wednesday",
-    dateLabel: "25 November, 2026",
     place: "Kochi, Kerala",
-    start: null, // TODO: confirm start time
-    durationHours: 4,
-    timeLabel: "Evening",
-    timeNote: "Time to be announced",
+    dates: "25 & 26 November, 2026",
+    kicker: "The Kochi edition",
+    title: "Sangeet & Wedding",
     venue: TEMPLE,
-    dress: {
-      // TODO: confirm dress code
-      title: "Bright and festive",
-      note: "Come in colour. Lehengas, anarkalis, sharara sets and kurtas, with comfortable shoes for the dance floor.",
-      swatches: [
-        { name: "Rani pink", hex: "#C2185B" },
-        { name: "Marigold", hex: "#F2A007" },
-        { name: "Emerald", hex: "#0F7B5F" },
-        { name: "Royal blue", hex: "#1F3C88" },
-      ],
+    events: [SANGEET, WEDDING],
+    arrival: {
+      eyebrow: "Now arriving in",
+      place: "Kochi",
+      native: "കൊച്ചിയിലേക്ക് സ്വാഗതം",
+      lang: "ml",
+      line: "Sangeet & Wedding · 25 & 26 Nov",
     },
   },
   {
-    id: "wedding",
+    id: "karkala",
     page: "A4",
-    title: "Wedding",
-    order: "Event 2 of 3",
-    date: "2026-11-26",
-    dayLabel: "Thursday",
-    dateLabel: "26 November, 2026",
-    place: "Kochi, Kerala",
-    start: "09:31",
-    durationHours: 3,
-    timeLabel: "Muhurtham: 9:31 AM",
-    timeNote: "(Dhanur Lagnam)",
-    venue: TEMPLE,
-    dress: {
-      // TODO: confirm dress code
-      title: "Traditional",
-      note: "Kasavu or silk sarees, pattu pavadai, and mundu or veshti with a silk shirt or kurta.",
-      swatches: [
-        { name: "Kasavu cream", hex: "#F3EBD7" },
-        { name: "Temple gold", hex: "#C9A24A" },
-        { name: "Maroon", hex: "#7A1F24" },
-        { name: "Leaf green", hex: "#3D6B35" },
-      ],
-    },
-  },
-  {
-    id: "reception",
-    page: "A5",
-    title: "Reception",
-    order: "Event 3 of 3",
-    date: "2026-11-29",
-    dayLabel: "Sunday",
-    dateLabel: "29 November, 2026",
     place: "Karkala, Karnataka",
-    start: null, // TODO: confirm start time
-    durationHours: 4,
-    timeLabel: "Evening",
-    timeNote: "Time to be announced",
-    venue: {
-      // TODO: confirm reception venue and address
-      name: "Berke House, Sanoor",
-      address: "Sanoor, Karkala, Udupi district, Karnataka",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sanoor+Karkala+Karnataka",
-    },
-    dress: {
-      // TODO: confirm dress code
-      title: "Evening elegance",
-      note: "Silk sarees, Indo-western, bandhgalas or a sharp suit. Deep evening colours work well.",
-      swatches: [
-        { name: "Midnight", hex: "#1C2541" },
-        { name: "Wine", hex: "#6D1A36" },
-        { name: "Champagne", hex: "#E6D5B0" },
-        { name: "Ivory", hex: "#FFFBF0" },
-      ],
+    dates: "Sunday, 29 November, 2026",
+    kicker: "The Karkala edition",
+    title: "Reception",
+    venue: RECEPTION_VENUE,
+    events: [RECEPTION],
+    arrival: {
+      eyebrow: "Now entering",
+      place: "Karnataka",
+      native: "ಕರ್ನಾಟಕಕ್ಕೆ ಸುಸ್ವಾಗತ",
+      lang: "kn",
+      line: "Reception in Karkala · 29 Nov",
     },
   },
 ];
+
+export const EVENTS: WeddingEvent[] = [SANGEET, WEDDING, RECEPTION];
 
 export const STORY = {
   first: {
@@ -173,17 +207,16 @@ export const MEDIA: MediaItem[] = [
   },
 ];
 
-// "wedding-music.wav" by xserra, Freesound, CC BY 4.0. Two nadaswarams and thavil at a Chennai wedding.
-// Looped at 2:49 to skip a loud passage near the end, which counts as a modification under CC BY.
+// "wedding-music.wav" by xserra, Freesound, CC BY 4.0: two nadaswarams and thavil at a Chennai wedding.
+// Looped at 2:49 to skip a loud passage near the end. CC BY needs a credit, which the music button shows.
 export const AUDIO = {
   src: "/audio/nadaswaram.mp3",
   loopEnd: 169,
   credit: {
-    title: "wedding-music.wav",
+    title: "Nadaswaram & thavil",
     author: "xserra",
     url: "https://freesound.org/people/xserra/sounds/320245/",
     license: "CC BY 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
-    note: "looped excerpt",
   },
 };

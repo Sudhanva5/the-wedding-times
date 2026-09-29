@@ -5,11 +5,10 @@ import f from "./front.module.css";
 
 const INSIDE = [
   { href: "#invitation", label: "Invitation", page: "A2" },
-  { href: "#sangeet", label: "Sangeet", page: "A3" },
-  { href: "#wedding", label: "Wedding", page: "A4" },
-  { href: "#reception", label: "Reception", page: "A5" },
-  { href: "#story", label: "Our Story", page: "A6" },
-  { href: "#pictures", label: "In Pictures", page: "A7" },
+  { href: "#kochi", label: "Kochi · Sangeet & Wedding", page: "A3" },
+  { href: "#karkala", label: "Karkala · Reception", page: "A4" },
+  { href: "#story", label: "Our Story", page: "A5" },
+  { href: "#pictures", label: "In Pictures", page: "A6" },
 ];
 
 export function FrontPage({ guestName, note }: { guestName?: string; note?: string }) {

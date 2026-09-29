@@ -1,0 +1,114 @@
+/* Large-viewport height keeps the backdrops still while mobile browser bars collapse. */
+.scenes,
+.front {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scenes {
+  z-index: 0;
+  background: var(--table);
+}
+
+.front {
+  z-index: 30;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.home {
+  background-image: url(/scene/table-portrait-soft.jpg);
+}
+
+.kochi,
+.karkala {
+  visibility: hidden;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* The temple scenes load only once the paper has been opened */
+:global([data-stage="open"]) .kochi {
+  background-image: url(/scene/kochi-portrait.jpg);
+}
+
+:global([data-stage="open"]) .karkala {
+  background-image: url(/scene/karkala-portrait.jpg);
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .home {
+    background-image: url(/scene/table-landscape-soft.jpg);
+  }
+
+  :global([data-stage="open"]) .kochi {
+    background-image: url(/scene/kochi-landscape.jpg);
+  }
+
+  :global([data-stage="open"]) .karkala {
+    background-image: url(/scene/karkala-landscape.jpg);
+  }
+}
+
+/* warm pool of light where the paper sits, plus a soft vignette */
+.glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse min(70vw, 900px) 70vh at 50% 42%, rgba(255, 214, 160, 0.12), rgba(255, 214, 160, 0) 70%),
+    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.36) 100%);
+}
+
+/* dims the scene while you read; lifts for a moment as each new place is revealed */
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 6, 3, 0.36);
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+:global([data-stage="open"]) .dim {
+  opacity: 1;
+}
+
+.mist {
+  position: absolute;
+  inset: -18%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  visibility: hidden;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+:global([data-stage="open"]) .mistWarm {
+  background-image: url(/scene/mist-warm.webp);
+}
+
+:global([data-stage="open"]) .mistCool {
+  background-image: url(/scene/mist-cool.webp);
+}
+
+:global([data-stage="open"]) .smokeWarm {
+  background-image: url(/scene/smoke-warm.webp);
+}
+
+/* the front bank of cloud is the same image turned around, so the two layers never line up */
+.turn {
+  position: absolute;
+  inset: 0;
+  transform: rotate(180deg);
+}

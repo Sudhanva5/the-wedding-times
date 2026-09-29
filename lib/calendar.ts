@@ -28,7 +28,7 @@ function eventTitle(e: WeddingEvent) {
 }
 
 function eventDetails(e: WeddingEvent) {
-  const lines = [e.timeLabel, e.timeNote, `Dress code: ${e.dress.title}`].filter(Boolean);
+  const lines = [e.timeLabel, e.timeNote, e.dress ? `Colour code: ${e.dress.title}` : null].filter(Boolean);
   return lines.join("\n");
 }
 

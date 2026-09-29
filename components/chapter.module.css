@@ -1,0 +1,374 @@
+.page p {
+  margin: 0;
+}
+
+.topOrnament {
+  margin-top: max(22px, calc(53 * var(--u))) !important;
+}
+
+.kicker {
+  margin-top: max(14px, calc(22 * var(--u))) !important;
+  text-align: center;
+  font-size: max(11.5px, calc(16 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wax);
+}
+
+.title {
+  margin: max(4px, calc(8 * var(--u))) 0 0;
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: max(42px, calc(76 * var(--u)));
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* ---------- shared venue ---------- */
+.venue {
+  margin-top: max(24px, calc(48 * var(--u)));
+  padding: max(16px, calc(26 * var(--u))) 0 max(18px, calc(28 * var(--u)));
+  border-top: 3px double var(--ink);
+  border-bottom: 0.6px solid var(--rule);
+  display: flex;
+  gap: max(14px, calc(24 * var(--u)));
+  align-items: flex-start;
+}
+
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: max(40px, calc(64 * var(--u)));
+  height: max(40px, calc(64 * var(--u)));
+  border-radius: max(7px, calc(9 * var(--u)));
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.tile img {
+  width: 62%;
+  height: auto;
+}
+
+.venueBody {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: max(5px, calc(8 * var(--u)));
+}
+
+.venueLabel {
+  font-size: max(10.5px, calc(14 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.venueName {
+  font-family: var(--serif);
+  font-size: max(25px, calc(44 * var(--u)));
+  line-height: 1.1;
+}
+
+.venueAddress {
+  font-size: max(15.5px, calc(24 * var(--u)));
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.directions {
+  align-self: flex-start;
+  margin-top: max(6px, calc(10 * var(--u)));
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  font-weight: 700;
+  font-size: max(14.5px, calc(20 * var(--u)));
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.directions:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- events, newspaper columns ---------- */
+.events {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.event {
+  display: flex;
+  flex-direction: column;
+  gap: max(14px, calc(22 * var(--u)));
+  padding: max(22px, calc(40 * var(--u))) 0;
+}
+
+.event + .event {
+  border-top: 0.6px solid var(--rule);
+}
+
+@container (min-width: 560px) {
+  .events[data-count="2"] {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .events[data-count="2"] .event {
+    padding-inline: calc(28 * var(--u));
+  }
+
+  .events[data-count="2"] .event:first-child {
+    padding-left: 0;
+  }
+
+  .events[data-count="2"] .event + .event {
+    border-top: 0;
+    border-left: 0.6px solid var(--rule);
+    padding-right: 0;
+  }
+}
+
+.eventHead {
+  display: flex;
+  align-items: center;
+  gap: max(14px, calc(22 * var(--u)));
+}
+
+/* a tear-off calendar page */
+.badge {
+  flex: none;
+  width: max(62px, calc(92 * var(--u)));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.badgeDay {
+  padding: 4px 0 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: max(10.5px, calc(14 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.badgeNum {
+  padding-top: 4px;
+  font-family: var(--serif);
+  font-size: max(34px, calc(56 * var(--u)));
+  line-height: 1;
+}
+
+.badgeMonth {
+  padding: 2px 0 6px;
+  font-size: max(10.5px, calc(14 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eventName {
+  min-width: 0;
+}
+
+.eventTitle {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: max(36px, calc(60 * var(--u)));
+  line-height: 1;
+}
+
+.eventDate {
+  margin-top: 6px !important;
+  font-size: max(14.5px, calc(20 * var(--u)));
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.time {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: max(16.5px, calc(24 * var(--u)));
+  line-height: 1.4;
+}
+
+.time b {
+  display: block;
+  font-weight: 700;
+}
+
+.timeIcon {
+  flex: none;
+  width: max(20px, calc(26 * var(--u)));
+  height: auto;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+
+.timeNote {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9em;
+}
+
+/* ---------- colour code ---------- */
+.style {
+  padding: max(14px, calc(22 * var(--u))) max(14px, calc(24 * var(--u))) max(16px, calc(24 * var(--u)));
+  border-top: 2px solid var(--ink);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.styleLabel {
+  font-size: max(10.5px, calc(14 * var(--u)));
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.styleTitle {
+  margin-top: max(6px, calc(8 * var(--u))) !important;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: max(28px, calc(46 * var(--u)));
+  line-height: 1.05;
+}
+
+.styleNote {
+  margin-top: max(6px, calc(8 * var(--u))) !important;
+  font-size: max(15px, calc(21 * var(--u)));
+  line-height: 1.5;
+}
+
+.swatches {
+  list-style: none;
+  margin: max(12px, calc(18 * var(--u))) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+}
+
+.swatches li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: max(50px, calc(64 * var(--u)));
+  text-align: center;
+}
+
+.swatch {
+  width: max(32px, calc(48 * var(--u)));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.swatchName {
+  font-size: max(11.5px, calc(15 * var(--u)));
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+/* ---------- buttons ---------- */
+.eventActions {
+  margin-top: auto;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  font-weight: 700;
+  font-size: max(14.5px, calc(20 * var(--u)));
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.primary:hover {
+  background: #2a2522;
+}
+
+.calWrap {
+  position: relative;
+}
+
+.calMenu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.calMenu[data-open] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.calMenu a {
+  padding: 13px 16px;
+  text-decoration: none;
+  font-size: 16px;
+  border-bottom: 0.6px solid rgba(0, 0, 0, 0.2);
+}
+
+.calMenu a:last-child {
+  border-bottom: 0;
+}
+
+.calMenu a:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.bottomOrnament {
+  margin-top: max(10px, calc(24 * var(--u))) !important;
+  margin-bottom: max(6px, calc(20 * var(--u))) !important;
+}

@@ -26,7 +26,9 @@ export function InvitationPage() {
       </p>
 
       <div className={v.person}>
-        <p className={v.name}>Chi. Sou. Sneha</p>
+        <p className={v.name}>
+          <span className={v.honorific}>Chi. Sou.</span> <span>Sneha</span>
+        </p>
         <p className={v.lineage}>
           (Granddaughter of Smt. Bhoomi Ammal &amp; Late Sri Madhusudhanan Potti, and Smt. Leelavathi Ammal &amp; Late
           Sri Rajagopala Kukkilaya)
@@ -43,7 +45,9 @@ export function InvitationPage() {
       <p className="sr-only">with</p>
 
       <div className={v.person}>
-        <p className={v.name}>Chi. Sudhanva Acharya</p>
+        <p className={v.name}>
+          <span className={v.honorific}>Chi.</span> <span>Sudhanva Acharya</span>
+        </p>
         <p className={v.parentsOf}>(Son of Smt. Ambuja &amp; Sri. Muralidhara Acharya, Berke House, Sanoor)</p>
         <p className={v.lineage}>(Grandson of Late Smt. Ratnavathi &amp; Late Shri. Madhava Acharya, Sanoor)</p>
       </div>

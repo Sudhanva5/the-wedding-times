@@ -202,12 +202,15 @@
 }
 
 /* ---------- display type: Instrument Serif ---------- */
+/* bold, condensed, all caps: a proper front-page headline */
 .headline {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: calc(78 * var(--u));
-  letter-spacing: 0;
-  line-height: 1.1;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-stretch: 80%;
+  font-variation-settings: "wdth" 80;
+  font-size: calc(80 * var(--u));
+  letter-spacing: -0.012em;
+  line-height: 1.06;
 }
 
 .names {
