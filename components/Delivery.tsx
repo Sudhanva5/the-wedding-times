@@ -110,18 +110,28 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
         tl.to(roll, { y: toTop, duration: liftFor, ease: "power2.inOut" }, liftAt);
 
         // 3. Unroll. The page is uncovered exactly where the roll has travelled.
-        const clipAt = (share: number) => `inset(0% 0% ${((1 - share) * 100).toFixed(3)}% 0%)`;
-        // start unrolling the moment the lift ends (the falling crumbs keep going in the background)
+        // The mask is driven as a plain number and written by hand each frame. On iPhone Safari,
+        // tweening the clip-path string with GSAP stayed stuck at its start value, which left the
+        // page hidden behind the moving roll until the very end.
+        const mask = { share: 0 };
+        const paintMask = () => {
+          const v = `inset(0% 0% ${((1 - mask.share) * 100).toFixed(3)}% 0%)`;
+          sheet.style.setProperty("clip-path", v);
+          sheet.style.setProperty("-webkit-clip-path", v);
+        };
         tl.addLabel("unroll", liftAt + liftFor)
           .set(q("[data-shade]"), { autoAlpha: 1 }, "unroll")
           .fromTo(
-            sheet,
-            { clipPath: clipAt(0) },
-            { clipPath: clipAt(revealed), duration: unrollFor, ease: "power2.inOut", immediateRender: false },
+            mask,
+            { share: 0 },
+            { share: revealed, duration: unrollFor, ease: "power2.inOut", immediateRender: false, onStart: paintMask, onUpdate: paintMask },
             "unroll",
           )
           .to(roll, { y: toEnd, scale: 0.86, duration: unrollFor, ease: "power2.inOut" }, "unroll")
-          .set(sheet, { clipPath: clipAt(1) });
+          .call(() => {
+            mask.share = 1;
+            paintMask();
+          });
 
         // 4. The empty roll bows out.
         tl.to(roll, { y: toEnd + 30, scale: 0.8, autoAlpha: 0, duration: 0.28, ease: "power1.in" }, "-=0.1");

@@ -218,7 +218,9 @@ export function Edition({ guestName, storageKey, audioSrc, audioLoopEnd, front, 
     () => {
       if (stage !== "open") return;
       const q = gsap.utils.selector(root);
-      gsap.set(frontRef.current, { clearProps: "clipPath" });
+      // the reveal mask was written by hand during the unroll; the page is fully open now
+      frontRef.current?.style.removeProperty("clip-path");
+      frontRef.current?.style.removeProperty("-webkit-clip-path");
       const reduced = prefersReducedMotion();
       // Phones scroll with momentum: the journey follows the finger 1:1 and pages are simply there,
       // instead of trailing behind the scroll and fading in late.
