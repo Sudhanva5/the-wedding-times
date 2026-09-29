@@ -22,22 +22,23 @@ const CRUMBS: ReadonlyArray<readonly [number, string]> = [
   [5, "#7b1518"], [3, "#b8913f"], [6, "#6d1014"], [4, "#8e1b1f"], [7, "#5c0d10"], [3, "#c9a24a"],
 ];
 
-// Name size follows the tag width so long names stay on two lines on phones.
-function nameSize(name: string) {
-  const k = name.length > 26 ? 0.115 : name.length > 16 ? 0.14 : 0.165;
-  return `calc(var(--tag-w) * ${k})`;
+/** The name keeps its earlier size, so it fills more of the smaller tag. */
+function nameScale(name: string) {
+  return name.length > 26 ? 0.115 : name.length > 16 ? 0.14 : 0.165;
 }
+
+const TAG_TILT = -7;
 
 export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ guestName, copyNo, hasMusic, onOpen }, ref) {
   const scope = useRef<HTMLDivElement>(null);
   const intro = useRef<gsap.core.Timeline | null>(null);
-  const idle = useRef<gsap.core.Tween[]>([]);
+  const idle = useRef<gsap.core.Tween | null>(null);
 
-  // Arrival: the roll is set down on the table, the seal settles, the tag swings to rest.
+  // Arrival: the tied roll is set down on the table, the seal settles, the tag is laid beside it.
   const { contextSafe } = useGSAP(
     () => {
       const q = gsap.utils.selector(scope);
-      gsap.set(q("[data-tag]"), { rotation: 3, transformOrigin: "50% 3%" });
+      gsap.set(q("[data-tag]"), { rotation: TAG_TILT, transformOrigin: "50% 0%" });
       if (prefersReducedMotion()) return;
 
       const split = SplitText.create(q("[data-kicker]"), { type: "words", aria: "none" });
@@ -45,14 +46,11 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
       tl.from(q("[data-eyebrow]"), { autoAlpha: 0, y: 8, duration: 0.5 }, 0.15)
         .from(split.words, { autoAlpha: 0, yPercent: 80, duration: 0.6, stagger: 0.035 }, "<0.1")
         .from(q("[data-roll]"), { autoAlpha: 0, y: -40, scale: 0.97, duration: 0.95 }, "<")
-        .from(q("[data-seal]"), { autoAlpha: 0, scale: 1.4, duration: 0.5, ease: "back.out(2.4)" }, "-=0.35")
-        .from(q("[data-tag]"), { rotation: -18, duration: 1.8, ease: "elastic.out(1, 0.32)" }, "-=0.45")
-        .from(q("[data-cta]"), { autoAlpha: 0, y: 10, duration: 0.5 }, "-=1.4")
+        .from(q("[data-tag]"), { autoAlpha: 0, y: -18, rotation: TAG_TILT + 5, duration: 0.8 }, "-=0.45")
+        .from(q("[data-seal]"), { autoAlpha: 0, scale: 1.4, duration: 0.5, ease: "back.out(2.4)" }, "-=0.55")
+        .from(q("[data-cta]"), { autoAlpha: 0, y: 10, duration: 0.5 }, "-=0.2")
         .call(() => {
-          idle.current.push(
-            gsap.to(q("[data-tag]"), { rotation: 5.5, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1 }),
-            gsap.to(q("[data-pill]"), { opacity: 0.7, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: -1 }),
-          );
+          idle.current = gsap.to(q("[data-pill]"), { opacity: 0.7, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: -1 });
         });
       intro.current = tl;
     },
@@ -63,7 +61,7 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
     play: contextSafe((sheet: HTMLElement) =>
       new Promise<void>((resolve) => {
         intro.current?.progress(1).kill();
-        idle.current.forEach((t) => t.kill());
+        idle.current?.kill();
 
         const q = gsap.utils.selector(scope);
         const roll = q("[data-roll]")[0] as HTMLElement | undefined;
@@ -81,7 +79,7 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
 
         const tl = gsap.timeline({ onComplete: resolve });
 
-        // 1. Crack the seal: a tiny press, wax crumbs burst, the halves fall away with the tag.
+        // 1. Crack the seal: a tiny press, wax crumbs burst, the halves fall, the twine slips off with the tag.
         tl.to(q("[data-seal]"), { scale: 1.09, duration: 0.08, ease: "power1.out" })
           .to(q("[data-seal]"), { scale: 1, duration: 0.14, ease: "power1.in" })
           .set(q("[data-crumb]"), { autoAlpha: 1 }, "<")
@@ -116,12 +114,13 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
             },
             "<",
           )
+          .to(q("[data-twine]"), { autoAlpha: 0, y: 4, duration: 0.32, ease: "power1.in" }, "<0.1")
           .to(
             q("[data-tag]"),
-            { y: () => window.innerHeight * 0.62, rotation: 28, autoAlpha: 0, duration: 0.85, ease: "power2.in" },
-            "<0.08",
+            { y: () => window.innerHeight * 0.55, rotation: TAG_TILT - 18, autoAlpha: 0, duration: 0.8, ease: "power2.in" },
+            "<",
           )
-          .to([q("[data-band]"), q("[data-chrome]"), q("[data-cta]")], { autoAlpha: 0, duration: 0.25 }, "<0.1")
+          .to([q("[data-chrome]"), q("[data-cta]")], { autoAlpha: 0, duration: 0.25 }, "<0.05")
           .to(q("[data-print]"), { autoAlpha: 0, duration: 0.3 }, ">-0.05");
 
         // 2. Lift the roll to the top edge of the page while the tag is still falling.
@@ -175,20 +174,25 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
         <div data-roll className={d.roll}>
           <div data-shade className={d.shade} aria-hidden="true" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className={d.rollImg} src="/delivery/roll.webp" alt="" width={1500} height={232} fetchPriority="high" />
+          <img className={d.rollImg} src="/delivery/roll.webp" alt="" width={1500} height={243} fetchPriority="high" />
           <div data-print className={d.print} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/wordmark.svg" alt="" width={682} height={83} />
-            <span>Vol. 1 · 25 to 29 Nov 2026</span>
+            <img className={d.printMark} src="/brand/wordmark.svg" alt="" width={682} height={83} />
+            <span className={d.printIssue}>
+              <span>Vol. I, No. 1</span>
+              <span>Wedding Special Edition</span>
+            </span>
           </div>
-          <span data-band className={d.band} aria-hidden="true" />
+          {/* the jute twine sits over the print, tied where the seal is */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img data-twine className={d.twine} src="/delivery/twine.webp" alt="" width={1500} height={243} fetchPriority="high" />
 
           <div data-tag className={d.tag}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/delivery/tag.webp" alt="" width={358} height={900} fetchPriority="high" />
+            <img src="/delivery/tag.webp" alt="" width={330} height={772} fetchPriority="high" />
             <div className={d.tagText}>
               <span className={d.tagLabel}>Delivered to</span>
-              <span className={d.tagName} style={{ fontSize: nameSize(guestName) }}>
+              <span className={d.tagName} style={{ fontSize: `calc(var(--name-base) * ${nameScale(guestName)})` }}>
                 {guestName}
               </span>
               <span className={d.tagRule} />

@@ -33,6 +33,7 @@
   font-family: var(--serif);
   font-size: clamp(64px, 17vw, 128px);
   line-height: 1;
+  text-wrap: balance;
 }
 
 .native {
@@ -41,12 +42,26 @@
   line-height: 1.5;
 }
 
-.native:lang(ml) {
+.native {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 0.45em;
+}
+
+.native :lang(ml) {
   font-family: var(--font-ml), "Noto Serif Malayalam", "Malayalam Sangam MN", serif;
 }
 
-.native:lang(kn) {
+.native :lang(kn) {
   font-family: var(--font-kn), "Noto Serif Kannada", "Kannada Sangam MN", serif;
+}
+
+.native :lang(en) {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15em;
 }
 
 .rule {

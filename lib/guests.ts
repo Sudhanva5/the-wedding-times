@@ -9,18 +9,11 @@ export type Guest = {
   name: string;
   /** Print-run number printed on the tag */
   copyNo: number;
-  /** Optional personal line from the couple, shown as an editor's note */
-  note?: string;
 };
 
 // Sample guests until the Postgres table exists.
 const SAMPLE_GUESTS: Guest[] = [
-  {
-    code: "k7m2q",
-    name: "Ravi Uncle & Family",
-    copyNo: 47,
-    note: "We can't wait to see you all in Kochi. Please come early for the muhurtham.",
-  },
+  { code: "k7m2q", name: "Ravi Uncle & Family", copyNo: 47 },
   { code: "p3xw8", name: "Ananya", copyNo: 112 },
 ];
 

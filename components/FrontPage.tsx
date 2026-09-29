@@ -3,26 +3,18 @@ import { Amp } from "./Amp";
 import { Sheet } from "./Sheet";
 import f from "./front.module.css";
 
-const INSIDE = [
-  { href: "#invitation", label: "Invitation", page: "A2" },
-  { href: "#kochi", label: "Kochi · Sangeet & Wedding", page: "A3" },
-  { href: "#karkala", label: "Karkala · Reception", page: "A4" },
-  { href: "#story", label: "Our Story", page: "A5" },
-  { href: "#pictures", label: "In Pictures", page: "A6" },
-];
-
-export function FrontPage({ guestName, note }: { guestName?: string; note?: string }) {
+export function FrontPage({ guestName }: { guestName?: string }) {
   return (
     <Sheet id="front" label="Front page">
       <header className={f.masthead}>
-        <p className={f.topline}>CELEBRATION | LOVE | PROMISE | HAPPINESS | ROMANCE</p>
+        <p className={f.topline}>Celebration | Love | Promise | Happiness | Romance</p>
         <h1 className={f.wordmark}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/wordmark.svg" alt="The Wedding Times" width={682} height={83} />
         </h1>
         <div className={f.dateline}>
-          <span>Kochi, Kerala</span>
-          <span>Thursday, 26 November, 2026</span>
+          <span>Kochi &amp; Karkala</span>
+          <span>25 to 29 November, 2026</span>
           <span className={f.forever}>Forever &amp; Always</span>
         </div>
       </header>
@@ -41,34 +33,13 @@ export function FrontPage({ guestName, note }: { guestName?: string; note?: stri
           alt="Sneha and Sudhanva, foreheads touching, smiling"
           fill
           priority
-          sizes="(max-width: 660px) 100vw, 640px"
+          sizes="(max-width: 780px) 100vw, 760px"
           className={f.coverImg}
         />
         <figcaption className={f.names}>
           Sneha <Amp className={f.amp} /> Sudhanva
         </figcaption>
       </figure>
-
-      {note ? (
-        <aside className={f.note}>
-          <span className={f.noteLabel}>Editor&apos;s note</span>
-          <p>{note}</p>
-          <p className={f.noteSign}>Sneha &amp; Sudhanva</p>
-        </aside>
-      ) : null}
-
-      <nav className={f.inside} aria-label="Inside this edition">
-        <span className={f.insideLabel}>Inside</span>
-        <ul>
-          {INSIDE.map((i) => (
-            <li key={i.href}>
-              <a href={i.href}>
-                {i.label} <b>{i.page}</b>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </Sheet>
   );
 }

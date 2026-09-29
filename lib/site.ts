@@ -1,8 +1,14 @@
 // All wedding content lives here so it can be edited without touching components.
-// Fields marked TODO are placeholders until Sneha & Sudhanva confirm them.
 
 export type Swatch = { name: string; hex: string };
-export type Venue = { name: string; address: string; mapsUrl: string };
+export type Venue = {
+  name: string;
+  address: string;
+  /** Opens Google Maps directions to the exact place */
+  mapsUrl: string;
+  /** Google Maps embed (Share > Embed a map), shown as a map on the page */
+  embedUrl?: string;
+};
 export type DressCode = { title: string; note: string; swatches: Swatch[] };
 
 export type WeddingEvent = {
@@ -14,7 +20,7 @@ export type WeddingEvent = {
   day: string;
   month: string;
   dateLabel: string;
-  /** 24h local IST start time, null while unconfirmed (calendar falls back to all-day) */
+  /** 24h local IST start time */
   start: string | null;
   durationHours: number;
   timeLabel: string;
@@ -22,6 +28,13 @@ export type WeddingEvent = {
   venue: Venue;
   /** Omit when there is no colour code */
   dress?: DressCode;
+};
+
+export type ArrivalSign = {
+  eyebrow: string;
+  place: string;
+  native: { text: string; lang: "ml" | "kn" | "en" }[];
+  line?: string;
 };
 
 export type Chapter = {
@@ -34,22 +47,25 @@ export type Chapter = {
   venue: Venue;
   events: WeddingEvent[];
   /** The sign that appears in the mist on the way into this chapter */
-  arrival: { eyebrow: string; place: string; native: string; lang: "ml" | "kn"; line: string };
+  arrival: ArrivalSign;
 };
 
 const TEMPLE: Venue = {
   name: "Sree Santhana Gopala Krishna Temple, Oottupura",
   address: "Muthukulangara, Eroor Road, Tripunithura, Ernakulam, Kerala",
-  // TODO: swap for the exact Google Maps share link of the venue
+  // Muthukulangara Sree Santhana Gopala Sree Krishna Swamy Temple, Eroor Rd (X88Q+7PR), 9.96574, 76.33925
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Sree+Santhana+Gopala+Krishna+Temple+Oottupura+Eroor+Road+Tripunithura",
+    "https://www.google.com/maps/dir/?api=1&destination=Muthukulangara%20Sree%20Santhana%20Gopala%20Sree%20Krishna%20Swamy%20Temple%2C%20Eroor%20Rd%2C%20Eroor%20South%2C%20Ernakulam%2C%20Kerala%20682306",
+  embedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4605.020619543675!2d76.339254!3d9.9657393!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b087337ec906905%3A0xc8e97e10e6f474ad!2sMuthukulangara%20Sree%20Santhana%20Gopala%20Sree%20Krishna%20Swamy%20Temple!5e0!3m2!1sen!2sin!4v1790678828089!5m2!1sen!2sin",
 };
 
-const RECEPTION_VENUE: Venue = {
-  // TODO: confirm reception venue and address
-  name: "Berke House, Sanoor",
-  address: "Sanoor, Karkala, Udupi district, Karnataka",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sanoor+Karkala+Karnataka",
+const RAGHAVENDRA_MATA: Venue = {
+  name: "Shree Guru Raghavendra Mata",
+  address: "Tellar Road, Karkala, Karnataka 574104",
+  // Shree Guru Raghavendra Mata, Karkala (62F5+56), 13.22298, 75.00809
+  mapsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=Shree%20Guru%20Raghavendra%20Mata%2C%20Tellar%20Rd%2C%20Karkala%2C%20Karnataka%20574104",
 };
 
 const SANGEET: WeddingEvent = {
@@ -60,10 +76,9 @@ const SANGEET: WeddingEvent = {
   day: "25",
   month: "Nov",
   dateLabel: "25 November, 2026",
-  start: null, // TODO: confirm start time
+  start: "18:00",
   durationHours: 4,
-  timeLabel: "Evening",
-  timeNote: "Time to be announced",
+  timeLabel: "6:00 PM",
   venue: TEMPLE,
   dress: {
     title: "Beige & cream",
@@ -87,8 +102,8 @@ const WEDDING: WeddingEvent = {
   dateLabel: "26 November, 2026",
   start: "09:31",
   durationHours: 3,
-  timeLabel: "Muhurtham: 9:31 AM",
-  timeNote: "(Dhanur Lagnam)",
+  timeLabel: "9:31 AM",
+  timeNote: "Muhurtham · Dhanur Lagnam",
   venue: TEMPLE,
 };
 
@@ -100,22 +115,10 @@ const RECEPTION: WeddingEvent = {
   day: "29",
   month: "Nov",
   dateLabel: "29 November, 2026",
-  start: null, // TODO: confirm start time
+  start: "10:00",
   durationHours: 4,
-  timeLabel: "Evening",
-  timeNote: "Time to be announced",
-  venue: RECEPTION_VENUE,
-  dress: {
-    title: "Colourful",
-    note: "Come in your brightest colours.",
-    swatches: [
-      { name: "Rani pink", hex: "#D11D6A" },
-      { name: "Marigold", hex: "#F2A104" },
-      { name: "Parrot green", hex: "#3E9E3F" },
-      { name: "Peacock blue", hex: "#0B6C9E" },
-      { name: "Violet", hex: "#6A3FA0" },
-    ],
-  },
+  timeLabel: "10:00 AM",
+  venue: RAGHAVENDRA_MATA,
 };
 
 export const CHAPTERS: Chapter[] = [
@@ -131,8 +134,7 @@ export const CHAPTERS: Chapter[] = [
     arrival: {
       eyebrow: "Now arriving in",
       place: "Kochi",
-      native: "കൊച്ചിയിലേക്ക് സ്വാഗതം",
-      lang: "ml",
+      native: [{ text: "കൊച്ചിയിലേക്ക് സ്വാഗതം", lang: "ml" }],
       line: "Sangeet & Wedding · 25 & 26 Nov",
     },
   },
@@ -143,19 +145,35 @@ export const CHAPTERS: Chapter[] = [
     dates: "Sunday, 29 November, 2026",
     kicker: "The Karkala edition",
     title: "Reception",
-    venue: RECEPTION_VENUE,
+    venue: RAGHAVENDRA_MATA,
     events: [RECEPTION],
     arrival: {
       eyebrow: "Now entering",
       place: "Karnataka",
-      native: "ಕರ್ನಾಟಕಕ್ಕೆ ಸುಸ್ವಾಗತ",
-      lang: "kn",
+      native: [{ text: "ಕರ್ನಾಟಕಕ್ಕೆ ಸುಸ್ವಾಗತ", lang: "kn" }],
       line: "Reception in Karkala · 29 Nov",
     },
   },
 ];
 
 export const EVENTS: WeddingEvent[] = [SANGEET, WEDDING, RECEPTION];
+
+/** The cloud break before the couple's story */
+export const STORY_ARRIVAL: ArrivalSign = {
+  eyebrow: "And now",
+  place: "Meet the couple",
+  native: [
+    { text: "സ്നേഹ", lang: "ml" },
+    { text: "&", lang: "en" },
+    { text: "ಸುಧನ್ವ", lang: "kn" },
+  ],
+  line: "Kerala weds Karnataka",
+};
+
+export const COUPLE = {
+  bride: { role: "The bride", from: "From Kerala", name: "Sneha", native: "സ്നേഹ", lang: "ml" as const, home: "Kochi, Kerala" },
+  groom: { role: "The groom", from: "From Karnataka", name: "Sudhanva", native: "ಸುಧನ್ವ", lang: "kn" as const, home: "Karkala, Karnataka" },
+};
 
 export const STORY = {
   first: {
@@ -170,53 +188,22 @@ export const STORY = {
 };
 
 export type MediaItem =
-  | { type: "image"; src: string; width: number; height: number; alt: string; caption: string }
+  | { type: "image"; src: string; alt: string; caption: string }
   | { type: "video"; src: string; poster: string; caption: string }
   | { type: "soon"; title: string; caption: string };
 
-// Add photos and short clips here. Videos: keep them under 10s, H.264 MP4, ~720p.
-export const MEDIA: MediaItem[] = [
-  {
-    type: "image",
-    src: "/photos/cover.jpg",
-    width: 1400,
-    height: 2100,
-    alt: "Sneha and Sudhanva, foreheads touching, smiling",
-    caption: "Sneha & Sudhanva",
-  },
-  {
-    type: "image",
-    src: "/photos/hills.jpg",
-    width: 1200,
-    height: 1800,
-    alt: "Sudhanva and Sneha hugging in the misty hills among pink flowers",
-    caption: "From hills",
-  },
-  {
-    type: "image",
-    src: "/photos/cafe.jpg",
-    width: 1100,
-    height: 1956,
-    alt: "Sudhanva holding Sneha from behind in a warmly lit café",
-    caption: "To cafés",
-  },
-  {
-    type: "soon",
-    title: "The save-the-date film",
-    caption: "Premieres here soon",
-  },
+/** Shown in "In Pictures" until photos are added to public/photos/ours */
+export const DEFAULT_GALLERY: MediaItem[] = [
+  { type: "image", src: "/photos/cover.jpg", alt: "Sneha and Sudhanva, foreheads touching, smiling", caption: "Sneha & Sudhanva" },
+  { type: "image", src: "/photos/hills.jpg", alt: "Sudhanva and Sneha hugging in the misty hills among pink flowers", caption: "From hills" },
+  { type: "image", src: "/photos/cafe.jpg", alt: "Sudhanva holding Sneha from behind in a warmly lit café", caption: "To cafés" },
 ];
 
-// "wedding-music.wav" by xserra, Freesound, CC BY 4.0: two nadaswarams and thavil at a Chennai wedding.
-// Looped at 2:49 to skip a loud passage near the end. CC BY needs a credit, which the music button shows.
+export const SAVE_THE_DATE: MediaItem = { type: "soon", title: "The save-the-date film", caption: "Premieres here soon" };
+
+// "Raga Valachi Nadaswaram" by Saseendran (Kannur), Pixabay Content License: free to use, no credit needed.
+// The piece ends at about 34.5s, so it restarts there with a soft fade.
 export const AUDIO = {
   src: "/audio/nadaswaram.mp3",
-  loopEnd: 169,
-  credit: {
-    title: "Nadaswaram & thavil",
-    author: "xserra",
-    url: "https://freesound.org/people/xserra/sounds/320245/",
-    license: "CC BY 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
-  },
+  loopEnd: 34.4,
 };

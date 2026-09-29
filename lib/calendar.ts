@@ -51,16 +51,11 @@ function escapeIcs(s: string) {
   return s.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
 }
 
-export function icsFile(e: WeddingEvent, siteUrl: string) {
+function vevent(e: WeddingEvent, siteUrl: string) {
   const when = e.start
     ? [`DTSTART:${istToUtcStamp(e.date, e.start)}`, `DTEND:${istToUtcStamp(e.date, e.start, e.durationHours)}`]
     : [`DTSTART;VALUE=DATE:${dayStamp(e.date)}`, `DTEND;VALUE=DATE:${dayStamp(e.date, 1)}`];
   return [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//The Wedding Times//Sneha & Sudhanva//EN",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
     "BEGIN:VEVENT",
     `UID:${e.id}-2026@the-wedding-times`,
     `DTSTAMP:${istToUtcStamp("2026-09-29", "12:00")}`,
@@ -75,6 +70,18 @@ export function icsFile(e: WeddingEvent, siteUrl: string) {
     `DESCRIPTION:${escapeIcs(eventTitle(e))} is tomorrow`,
     "END:VALARM",
     "END:VEVENT",
+  ];
+}
+
+/** One .ics file holding every event given (Apple Calendar and Outlook import them together). */
+export function icsFile(events: WeddingEvent[], siteUrl: string) {
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//The Wedding Times//Sneha & Sudhanva//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    ...events.flatMap((e) => vevent(e, siteUrl)),
     "END:VCALENDAR",
     "",
   ].join("\r\n");

@@ -32,7 +32,8 @@
 }
 
 .kochi,
-.karkala {
+.karkala,
+.story {
   visibility: hidden;
   opacity: 0;
   will-change: opacity, transform;
@@ -47,6 +48,10 @@
   background-image: url(/scene/karkala-portrait.jpg);
 }
 
+:global([data-stage="open"]) .story {
+  background-image: url(/scene/hearts-portrait.jpg);
+}
+
 @media (min-aspect-ratio: 1/1) {
   .home {
     background-image: url(/scene/table-landscape-soft.jpg);
@@ -58,6 +63,10 @@
 
   :global([data-stage="open"]) .karkala {
     background-image: url(/scene/karkala-landscape.jpg);
+  }
+
+  :global([data-stage="open"]) .story {
+    background-image: url(/scene/hearts-landscape.jpg);
   }
 }
 
@@ -100,6 +109,10 @@
 
 :global([data-stage="open"]) .mistCool {
   background-image: url(/scene/mist-cool.webp);
+}
+
+:global([data-stage="open"]) .mistRose {
+  background-image: url(/scene/mist-rose.webp);
 }
 
 :global([data-stage="open"]) .smokeWarm {

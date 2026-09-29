@@ -8,9 +8,8 @@ import ed from "./edition.module.css";
 
 type Stage = "sealed" | "opening" | "open";
 
-const MUSIC_VOLUME = 0.42;
-
-type Credit = { title: string; author: string; url: string; license: string; licenseUrl: string };
+// the Pixabay recording is mastered loud, so it sits lower
+const MUSIC_VOLUME = 0.3;
 
 type Props = {
   guestName: string;
@@ -19,7 +18,6 @@ type Props = {
   audioSrc: string;
   /** seconds; the track restarts here with a short crossfade */
   audioLoopEnd?: number;
-  credit: Credit;
   front: React.ReactNode;
   children: React.ReactNode;
 };
@@ -153,9 +151,8 @@ function SaxIcon() {
   );
 }
 
-export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd, credit, front, children }: Props) {
+export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd, front, children }: Props) {
   const [stage, setStage] = useState<Stage>("sealed");
-  const [showCredit, setShowCredit] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const frontRef = useRef<HTMLDivElement>(null);
   const delivery = useRef<DeliveryHandle>(null);
@@ -189,14 +186,6 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
       html.style.overflow = "";
     };
   }, [stage]);
-
-  // The music credit shows beside the button for a few seconds whenever the music starts.
-  useEffect(() => {
-    if (stage !== "open" || !music.playing) return;
-    setShowCredit(true);
-    const t = setTimeout(() => setShowCredit(false), 5200);
-    return () => clearTimeout(t);
-  }, [stage, music.playing]);
 
   const open = useCallback(async () => {
     if (stage !== "sealed") return;
@@ -305,8 +294,6 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
     { scope: root, dependencies: [stage], revertOnUpdate: true },
   );
 
-  const reveal = (on: boolean) => () => setShowCredit(on);
-
   return (
     <EditionContext.Provider value={{ replay, toTop }}>
       <div ref={root} className={ed.root} data-edition data-stage={stage}>
@@ -329,21 +316,6 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
 
         {stage === "open" && music.available ? (
           <div className={ed.music} data-sound>
-            <p className={ed.credit} data-show={showCredit || undefined}>
-              <span className={ed.creditTitle}>
-                {music.playing ? "Now playing" : "Paused"} · {credit.title}
-              </span>
-              <span className={ed.creditBy}>
-                Recording by{" "}
-                <a href={credit.url} target="_blank" rel="noopener noreferrer">
-                  {credit.author}
-                </a>
-                ,{" "}
-                <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer">
-                  {credit.license}
-                </a>
-              </span>
-            </p>
             <button
               type="button"
               className={ed.sound}
@@ -351,10 +323,6 @@ export function Edition({ guestName, copyNo, storageKey, audioSrc, audioLoopEnd,
               aria-pressed={music.playing}
               aria-label={music.playing ? "Pause the nadaswaram" : "Play the nadaswaram"}
               onClick={() => (music.playing ? music.pause() : music.play())}
-              onMouseEnter={reveal(true)}
-              onMouseLeave={reveal(false)}
-              onFocus={reveal(true)}
-              onBlur={reveal(false)}
             >
               <SaxIcon />
               <span className={ed.slash} aria-hidden="true" />

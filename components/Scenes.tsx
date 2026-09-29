@@ -7,10 +7,12 @@ export function Scenes() {
       <div className={`${s.layer} ${s.home}`} />
       <div className={`${s.layer} ${s.kochi}`} data-scene="kochi" />
       <div className={`${s.layer} ${s.karkala}`} data-scene="karkala" />
+      <div className={`${s.layer} ${s.story}`} data-scene="story" />
       <div className={s.glow} />
       <div className={s.dim} data-dim />
       <div className={`${s.mist} ${s.mistWarm}`} data-mist="kochi-back" />
       <div className={`${s.mist} ${s.mistCool}`} data-mist="karkala-back" />
+      <div className={`${s.mist} ${s.mistRose}`} data-mist="story-back" />
     </div>
   );
 }
@@ -20,6 +22,7 @@ export function MistFront() {
   return (
     <div className={s.front} aria-hidden="true">
       <div className={`${s.mist} ${s.smokeWarm}`} data-mist="kochi-front" />
+      <div className={`${s.mist} ${s.smokeWarm}`} data-mist="story-front" />
       <div className={s.turn}>
         <div className={`${s.mist} ${s.mistCool}`} data-mist="karkala-front" />
       </div>

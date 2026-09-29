@@ -42,7 +42,7 @@ function Slide({ item, active }: { item: MediaItem; active: boolean }) {
   return (
     <figure className={p.slide} data-active={active || undefined}>
       {frame}
-      <figcaption className={p.caption}>{item.caption}</figcaption>
+      {item.caption ? <figcaption className={p.caption}>{item.caption}</figcaption> : null}
     </figure>
   );
 }
@@ -66,7 +66,7 @@ export function InPictures({ items }: { items: MediaItem[] }) {
 
   return (
     <Sheet id="pictures" label="In pictures" className={p.page}>
-      <Strip left="Thursday, 26 November, 2026" folio="A6" right="Kochi, Kerala" />
+      <Strip left="Thursday, 26 November, 2026" folio="A7" right="Kochi, Kerala" />
       <Ornament className={p.ornament} />
       <h2 className={p.title}>In Pictures</h2>
 
