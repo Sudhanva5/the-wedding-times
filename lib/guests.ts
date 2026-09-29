@@ -47,6 +47,17 @@ const PEOPLE: Guest[] = [
   { code: "f8mh6", name: "Roshan R", copyNo: 108, host: "bride", sangeet: true, personal: true },
   { code: "vj686", name: "Muralidhar Acharya", copyNo: 109, host: "groom", sangeet: true, personal: true },
   { code: "2ubyg", name: "Ambuja Acharya", copyNo: 110, host: "groom", sangeet: true, personal: true },
+  // Tharle Bois, from the Marriage Invitation sheet (Sagar Prabhu is 89hej above)
+  { code: "tbp6y", name: "Shreya R", copyNo: 113, host: "groom", sangeet: true, personal: true },
+  { code: "utgd8", name: "Pratik Nayak", copyNo: 114, host: "groom", sangeet: true, personal: true },
+  { code: "9faac", name: "Sahana Prabhu", copyNo: 115, host: "groom", sangeet: true, personal: true },
+  { code: "daq5h", name: "Udith Shetty", copyNo: 116, host: "groom", sangeet: true, personal: true },
+  { code: "3qcff", name: "Vineeth Shetty", copyNo: 117, host: "groom", sangeet: true, personal: true },
+  { code: "gu9qe", name: "Ghate Megha", copyNo: 118, host: "groom", sangeet: true, personal: true },
+  { code: "fznc9", name: "Sudesh Hegde", copyNo: 119, host: "groom", sangeet: true, personal: true },
+  { code: "bf6r9", name: "Sahana Hegde", copyNo: 120, host: "groom", sangeet: true, personal: true },
+  { code: "t79sm", name: "Leeladhar Shetty", copyNo: 121, host: "groom", sangeet: true, personal: true },
+  { code: "pbc9a", name: "Kritika Shetty", copyNo: 122, host: "groom", sangeet: true, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
