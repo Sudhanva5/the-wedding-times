@@ -59,6 +59,21 @@ const PEOPLE: Guest[] = [
   { code: "bf6r9", name: "Sahana", copyNo: 120, host: "groom", sangeet: true, personal: true },
   { code: "t79sm", name: "Leeladhar", copyNo: 121, host: "groom", sangeet: true, personal: true },
   { code: "pbc9a", name: "Kritika", copyNo: 122, host: "groom", sangeet: true, personal: true },
+  // Marriage Invitation sheet, rows 17 to 32 (Gauri is 733yp and Prachi is xb4a4 above)
+  { code: "8yc5w", name: "Kishan", copyNo: 123, host: "groom", sangeet: true, personal: true },
+  { code: "sdvz5", name: "Priyansh", copyNo: 124, host: "groom", sangeet: true, personal: true },
+  { code: "y432z", name: "Ajay", copyNo: 125, host: "groom", sangeet: true, personal: true },
+  { code: "d4ee3", name: "Shreyansh", copyNo: 126, host: "groom", sangeet: true, personal: true },
+  { code: "rh89c", name: "Bivek", copyNo: 127, host: "groom", sangeet: true, personal: true },
+  { code: "dx6dj", name: "KaranDeep", copyNo: 128, host: "groom", sangeet: true, personal: true },
+  { code: "2hmu3", name: "Aayush", copyNo: 129, host: "groom", sangeet: true, personal: true },
+  { code: "w3t5j", name: "Surya", copyNo: 130, host: "groom", sangeet: true, personal: true },
+  { code: "puwa9", name: "Shreyas", copyNo: 131, host: "groom", sangeet: true, personal: true },
+  { code: "dv8n2", name: "Tauseef", copyNo: 132, host: "groom", sangeet: true, personal: true },
+  { code: "8jvjq", name: "Aanshul", copyNo: 133, host: "groom", sangeet: true, personal: true },
+  { code: "s8hac", name: "Sumran", copyNo: 134, host: "groom", sangeet: true, personal: true },
+  { code: "c8rxb", name: "Janardhan", copyNo: 135, host: "groom", sangeet: true, personal: true },
+  { code: "3f6kt", name: "Ish", copyNo: 136, host: "groom", sangeet: true, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
