@@ -41,7 +41,7 @@ function Slide({ item, active }: { item: MediaItem; active: boolean }) {
   );
 }
 
-export function InPictures({ items }: { items: MediaItem[] }) {
+export function InPictures({ items, places }: { items: MediaItem[]; places: string }) {
   // Moves on every 2.5 seconds, loops back to the start, and only runs while the carousel is on screen.
   // Hovering pauses it on a computer. Phones fake a hover on every tap and never "leave", so they skip that.
   const autoplay = useRef<ReturnType<typeof Autoplay> | null>(null);
@@ -95,7 +95,7 @@ export function InPictures({ items }: { items: MediaItem[] }) {
 
   return (
     <Sheet id="pictures" label="In pictures" className={p.page}>
-      <Strip left="Thursday, 26 November, 2026" right="Kochi & Karkala" />
+      <Strip left="Thursday, 26 November, 2026" right={places} />
       <Ornament className={p.ornament} />
       <h2 className={p.title}>In Pictures</h2>
 

@@ -13,24 +13,25 @@ import { StoryPage } from "./StoryPage";
 
 /** One copy of the paper. The guest decides who is inviting and whether the Sangeet is in it. */
 export function EditionPage({ guest }: { guest: Guest }) {
+  const places = guest.reception === false ? "Kochi, Kerala" : "Kochi & Karkala";
   return (
     <Edition
       guestName={guest.name}
       storageKey={`wt:opened:${guest.code || "public"}`}
       audioSrc={AUDIO.src}
       audioLoopEnd={AUDIO.loopEnd}
-      front={<FrontPage guestName={guest.personal ? guest.name : undefined} dateRange={dateRangeFor(guest.sangeet)} />}
+      front={<FrontPage guestName={guest.personal ? guest.name : undefined} dateRange={dateRangeFor(guest.sangeet, guest.reception)} places={places} />}
     >
       <InvitationPage host={guest.host} />
-      {chaptersFor({ sangeet: guest.sangeet, host: guest.host }).map((chapter) => (
+      {chaptersFor(guest).map((chapter) => (
         <Fragment key={chapter.id}>
           <Arrival id={chapter.id} sign={chapter.arrival} />
           <ChapterPage chapter={chapter} />
         </Fragment>
       ))}
       <Arrival id="story" sign={STORY_ARRIVAL} />
-      <StoryPage host={guest.host} />
-      <InPictures items={galleryPhotos()} />
+      <StoryPage host={guest.host} places={places} />
+      <InPictures items={galleryPhotos()} places={places} />
       <Finale />
     </Edition>
   );

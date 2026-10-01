@@ -226,10 +226,11 @@ export function Edition({ guestName, storageKey, audioSrc, audioLoopEnd, front, 
       // instead of trailing behind the scroll and fading in late.
       const touch = isTouch();
       const dim = q("[data-dim]");
-      const order = ["home", "kochi", "karkala", "story"];
+      const arrivals = q("[data-arrival]");
+      const order = ["home", ...arrivals.map((section) => (section as HTMLElement).dataset.arrival ?? "")];
 
-      // Home table -> Kochi temple -> (mist, entering Karnataka) -> Karkala temple -> hearts
-      q("[data-arrival]").forEach((section) => {
+      // Follow this edition's actual chapters, skipping Karkala when there is no reception.
+      arrivals.forEach((section) => {
         const id = (section as HTMLElement).dataset.arrival ?? "";
         const scene = q(`[data-scene="${id}"]`);
         const prev = q(`[data-scene="${order[order.indexOf(id) - 1]}"]`);

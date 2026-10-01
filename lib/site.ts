@@ -159,8 +159,8 @@ export const EVENTS: WeddingEvent[] = [SANGEET, WEDDING, RECEPTION];
  * - No Sangeet: the Kochi edition carries only the Wedding.
  * - Sudhanva's parents inviting ("groom"): no "With Best Wishes From" line (that's from Sneha's side).
  */
-export function chaptersFor({ sangeet, host }: { sangeet: boolean; host: "bride" | "groom" }): Chapter[] {
-  return CHAPTERS.map((c) => {
+export function chaptersFor({ sangeet, host, reception = true }: { sangeet: boolean; host: "bride" | "groom"; reception?: boolean }): Chapter[] {
+  return CHAPTERS.filter((c) => reception || c.id !== "karkala").map((c) => {
     if (c.id !== "kochi") return c;
     const kochi: Chapter = host === "groom" ? { ...c, bestWishes: undefined } : c;
     if (sangeet) return kochi;
@@ -174,14 +174,14 @@ export function chaptersFor({ sangeet, host }: { sangeet: boolean; host: "bride"
   });
 }
 
-export function dateRangeFor(sangeet: boolean) {
+export function dateRangeFor(sangeet: boolean, reception = true) {
+  if (!reception) return sangeet ? "25 & 26 November, 2026" : "26 November, 2026";
   return sangeet ? "25 to 29 November, 2026" : "26 to 29 November, 2026";
 }
 
-export function summaryFor(sangeet: boolean) {
-  return sangeet
-    ? "Sneha & Sudhanva are getting married. Sangeet 25 Nov and Wedding 26 Nov in Kochi, Reception 29 Nov in Karkala."
-    : "Sneha & Sudhanva are getting married. Wedding 26 Nov in Kochi, Reception 29 Nov in Karkala.";
+export function summaryFor(sangeet: boolean, reception = true) {
+  const kochi = sangeet ? "Sangeet 25 Nov and Wedding 26 Nov in Kochi" : "Wedding 26 Nov in Kochi";
+  return `Sneha & Sudhanva are getting married. ${kochi}${reception ? ", Reception 29 Nov in Karkala" : ""}.`;
 }
 
 type Person = {

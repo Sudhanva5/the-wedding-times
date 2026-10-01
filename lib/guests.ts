@@ -16,6 +16,8 @@ export type Guest = {
   host: Host;
   /** false leaves the Sangeet out of the whole paper */
   sangeet: boolean;
+  /** false leaves the Karkala reception out; omitted means included */
+  reception?: boolean;
   /** Personal links print the guest's name on the front page; shared family links don't */
   personal: boolean;
 };
@@ -24,9 +26,9 @@ const SHARED = { name: "Our dear guest", copyNo: 1, personal: false } as const;
 
 // Shared links, one per version, for family groups and broadcasts.
 const EDITIONS: Guest[] = [
-  { ...SHARED, code: "sneha", host: "bride", sangeet: true },
+  { ...SHARED, code: "sneha", host: "bride", sangeet: true, reception: false },
   { ...SHARED, code: "sudhanva", host: "groom", sangeet: true },
-  { ...SHARED, code: "sneha-wedding", host: "bride", sangeet: false },
+  { ...SHARED, code: "sneha-wedding", host: "bride", sangeet: false, reception: false },
   { ...SHARED, code: "sudhanva-wedding", host: "groom", sangeet: false },
 ];
 

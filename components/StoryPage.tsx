@@ -4,12 +4,12 @@ import { storyFor } from "@/lib/site";
 import { Ornament, Sheet, Strip } from "./Sheet";
 import st from "./story.module.css";
 
-export function StoryPage({ host }: { host: Host }) {
+export function StoryPage({ host, places }: { host: Host; places: string }) {
   const STORY = storyFor(host);
   const first = STORY.first.body;
   return (
     <Sheet id="story" label="Our story" className={st.page}>
-      <Strip left="Thursday, 26 November, 2026" right="Kochi & Karkala" />
+      <Strip left="Thursday, 26 November, 2026" right={places} />
       <Ornament className={st.topOrnament} />
       <p className={st.kicker}>Our story</p>
 

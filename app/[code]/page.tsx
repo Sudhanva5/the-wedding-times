@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const guest = await getGuest(code);
   if (!guest) return {};
   const title = guest.personal ? `${guest.name}, you are personally invited` : "You are personally invited";
-  const description = summaryFor(guest.sangeet);
+  const description = summaryFor(guest.sangeet, guest.reception);
   return {
     title,
     description,

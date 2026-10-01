@@ -37,10 +37,11 @@ Next.js 16.3 App Router, React 19, TypeScript, CSS Modules (no Tailwind), GSAP 3
 
 ### Content lives in `lib/`, not in components
 
-- `lib/site.ts` holds the wedding content: events, venues with Maps directions links, dress codes, the two chapters (Kochi, Karkala), both formal invitation cards, the story, the welcome signs, the default gallery and the audio. Per-copy variants come from `chaptersFor({ sangeet, host })`, `dateRangeFor`, `summaryFor`, `storyFor(host)` and `INVITATION[host]`.
-- `lib/guests.ts` holds the guest list. `EDITIONS` are the four shared links (`/sneha`, `/sudhanva`, `/sneha-wedding`, `/sudhanva-wedding`) and `PEOPLE` are the personal ones. Three fields shape each copy:
+- `lib/site.ts` holds the wedding content: events, venues with Maps directions links, dress codes, the two chapters (Kochi, Karkala), both formal invitation cards, the story, the welcome signs, the default gallery and the audio. Per-copy variants come from `chaptersFor({ sangeet, host, reception })`, `dateRangeFor`, `summaryFor`, `storyFor(host)` and `INVITATION[host]`.
+- `lib/guests.ts` holds the guest list. `EDITIONS` are the four shared links (`/sneha`, `/sudhanva`, `/sneha-wedding`, `/sudhanva-wedding`) and `PEOPLE` are the personal ones. Four fields shape each copy:
   - `host: "bride"`: Sneha's parents invite, the Kochi page carries "With Best Wishes From Roshan R", and the story says "Sudhanva came to Kochi". `host: "groom"`: Sudhanva's parents invite, there is no Roshan line, and the story says "I went to Kochi".
   - `sangeet: false` drops the Sangeet from the whole paper: dateline, Kochi chapter, sign, calendar options and preview text.
+  - `reception: false` drops the Karkala chapter, reception calendar options, dates and preview text. It is omitted (included) on all other editions. Only the generic `/sneha` and `/sneha-wedding` editions currently exclude the reception.
   - `personal: true` prints the name on the front page and in the title. Shared links address "Our dear guest".
   - `copyNo` is stored but no longer shown anywhere.
 - All guest reads go through async `getGuest` and `listGuestCodes`, so the planned move to Postgres only rewrites `lib/guests.ts`.
@@ -66,7 +67,7 @@ Codes and previews are prerendered, so a new or renamed guest exists only after 
 - The stage goes `sealed → opening → open`. Returning visitors skip the delivery through the localStorage key `wt:opened:<code or "public">`; `?replay` in the URL or the "Replay the invite" button clears it.
 - Music starts inside the opening tap so browsers allow it. It fades through a Web Audio gain node (`element.volume` is read-only on iOS), loops early at `AUDIO.loopEnd`, and pauses while the tab is hidden.
 - `Delivery.tsx` exposes an imperative `play(sheet)`: the seal comes off whole (Physics2D), the twine and tag fall, and the roll lifts and unrolls while a clip-path uncovers the front sheet.
-- Once open, `useGSAP` (with `revertOnUpdate: true`) builds one scrubbed ScrollTrigger timeline per `[data-arrival]`. Each crossfades the fixed backdrops from `Scenes.tsx` in the order home → kochi → karkala → story, with mist behind and in front of the paper.
+- Once open, `useGSAP` (with `revertOnUpdate: true`) builds one scrubbed ScrollTrigger timeline per `[data-arrival]`. Each crossfades the fixed backdrops from `Scenes.tsx` following the rendered arrivals (home → kochi → karkala → story, skipping karkala when the reception is excluded), with mist behind and in front of the paper.
 
 Animation targets are `data-*` attributes (`data-scene`, `data-mist`, `data-arrival`, `data-sign`, `data-sheet`, `data-roll`, `data-seal`, `data-tag` and so on), because CSS Module class names are hashed. The `<noscript>` styles in `app/layout.tsx` also select `data-front`, `data-rest`, `data-sheet`, `data-delivery` and `data-sign`, so keep those names.
 
