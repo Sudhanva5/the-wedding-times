@@ -91,6 +91,25 @@ const PEOPLE: Guest[] = [
   { code: "jxqm7", name: "Prakruthi", copyNo: 148, host: "groom", sangeet: false, personal: true },
   // Marriage Invitation sheet row 33
   { code: "7b7kv", name: "Anay", copyNo: 149, host: "groom", sangeet: true, personal: true },
+  // Relatives, Marriage Invitation sheet rows 52 to 68 (all three events)
+  // Relative Gagan is separate from Atreya Gagan; Ananya is separate from the old sample.
+  { code: "2tr6v", name: "Madhumita", copyNo: 150, host: "groom", sangeet: true, personal: true },
+  { code: "8b7h6", name: "Aditi", copyNo: 151, host: "groom", sangeet: true, personal: true },
+  { code: "ak64a", name: "Aniruddha", copyNo: 152, host: "groom", sangeet: true, personal: true },
+  { code: "r84zr", name: "Gurukiran", copyNo: 153, host: "groom", sangeet: true, personal: true },
+  { code: "gfw2h", name: "Pradyumna", copyNo: 154, host: "groom", sangeet: true, personal: true },
+  { code: "u3zj8", name: "Gowrish", copyNo: 155, host: "groom", sangeet: true, personal: true },
+  { code: "bvdx3", name: "Pranav", copyNo: 156, host: "groom", sangeet: true, personal: true },
+  { code: "vg8ye", name: "Sanjana", copyNo: 157, host: "groom", sangeet: true, personal: true },
+  { code: "jbhb3", name: "Samrudh", copyNo: 158, host: "groom", sangeet: true, personal: true },
+  { code: "36p3x", name: "Gagan", copyNo: 159, host: "groom", sangeet: true, personal: true },
+  { code: "tx9ur", name: "Vyshnavi", copyNo: 160, host: "groom", sangeet: true, personal: true },
+  { code: "52ejv", name: "Lakshmish", copyNo: 161, host: "groom", sangeet: true, personal: true },
+  { code: "q3q84", name: "Mahesh", copyNo: 162, host: "groom", sangeet: true, personal: true },
+  { code: "rxxq2", name: "Lavanya", copyNo: 163, host: "groom", sangeet: true, personal: true },
+  { code: "s2kcq", name: "Ananya", copyNo: 164, host: "groom", sangeet: true, personal: true },
+  { code: "7r8k6", name: "Guruprasad", copyNo: 165, host: "groom", sangeet: true, personal: true },
+  { code: "r7ppp", name: "Hariprasad", copyNo: 166, host: "groom", sangeet: true, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
