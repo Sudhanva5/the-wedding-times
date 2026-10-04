@@ -134,6 +134,8 @@ const PEOPLE: Guest[] = [
   { code: "t88gc", name: "Akash", copyNo: 186, host: "groom", sangeet: true, personal: true },
   { code: "k6rgk", name: "Mokshith", copyNo: 187, host: "groom", sangeet: true, personal: true },
   { code: "2hy75", name: "Divya", copyNo: 188, host: "groom", sangeet: true, personal: true },
+  // AthrV Bois row 97, added while the batch was deploying
+  { code: "kcm5g", name: "Meghana", copyNo: 189, host: "groom", sangeet: true, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
