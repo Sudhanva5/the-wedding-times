@@ -110,6 +110,30 @@ const PEOPLE: Guest[] = [
   { code: "s2kcq", name: "Ananya", copyNo: 164, host: "groom", sangeet: true, personal: true },
   { code: "7r8k6", name: "Guruprasad", copyNo: 165, host: "groom", sangeet: true, personal: true },
   { code: "r7ppp", name: "Hariprasad", copyNo: 166, host: "groom", sangeet: true, personal: true },
+  // AthrV Bois, Marriage Invitation sheet rows 74 to 96 (all three events)
+  // Shreyas reuses puwa9. AthrV Harshita keeps a separate all-events link.
+  { code: "c7cry", name: "Goutam", copyNo: 167, host: "groom", sangeet: true, personal: true },
+  { code: "b5skv", name: "Vanshika", copyNo: 168, host: "groom", sangeet: true, personal: true },
+  { code: "w5hj2", name: "Ananth", copyNo: 169, host: "groom", sangeet: true, personal: true },
+  { code: "fmj97", name: "Kartik", copyNo: 170, host: "groom", sangeet: true, personal: true },
+  { code: "nj64c", name: "Ankit", copyNo: 171, host: "groom", sangeet: true, personal: true },
+  { code: "a65ee", name: "Sushmita", copyNo: 172, host: "groom", sangeet: true, personal: true },
+  { code: "pn6wr", name: "Avish", copyNo: 173, host: "groom", sangeet: true, personal: true },
+  { code: "46fah", name: "Revati", copyNo: 174, host: "groom", sangeet: true, personal: true },
+  { code: "c74ab", name: "Harshita", copyNo: 175, host: "groom", sangeet: true, personal: true },
+  { code: "e5xkg", name: "Basya", copyNo: 176, host: "groom", sangeet: true, personal: true },
+  { code: "qm7xe", name: "AkashRaj", copyNo: 177, host: "groom", sangeet: true, personal: true },
+  { code: "4k8dr", name: "Akshata", copyNo: 178, host: "groom", sangeet: true, personal: true },
+  { code: "de4zq", name: "Anjali", copyNo: 179, host: "groom", sangeet: true, personal: true },
+  { code: "3ccz6", name: "Poornima", copyNo: 180, host: "groom", sangeet: true, personal: true },
+  { code: "7ptnr", name: "Aditi", copyNo: 181, host: "groom", sangeet: true, personal: true },
+  { code: "xuc6j", name: "Tejasvi", copyNo: 182, host: "groom", sangeet: true, personal: true },
+  { code: "cdw3h", name: "Shrinivas", copyNo: 183, host: "groom", sangeet: true, personal: true },
+  { code: "jxpc6", name: "Preetam", copyNo: 184, host: "groom", sangeet: true, personal: true },
+  { code: "f2vdn", name: "Nidhish", copyNo: 185, host: "groom", sangeet: true, personal: true },
+  { code: "t88gc", name: "Akash", copyNo: 186, host: "groom", sangeet: true, personal: true },
+  { code: "k6rgk", name: "Mokshith", copyNo: 187, host: "groom", sangeet: true, personal: true },
+  { code: "2hy75", name: "Divya", copyNo: 188, host: "groom", sangeet: true, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
