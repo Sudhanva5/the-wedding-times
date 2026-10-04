@@ -123,7 +123,7 @@ const PEOPLE: Guest[] = [
   { code: "c74ab", name: "Harshita", copyNo: 175, host: "groom", sangeet: false, personal: true },
   { code: "e5xkg", name: "Basya", copyNo: 176, host: "groom", sangeet: false, personal: true },
   { code: "qm7xe", name: "AkashRaj", copyNo: 177, host: "groom", sangeet: false, personal: true },
-  { code: "4k8dr", name: "Akshata", copyNo: 178, host: "groom", sangeet: false, personal: true },
+  { code: "4k8dr", name: "Akshatha", copyNo: 178, host: "groom", sangeet: false, personal: true },
   { code: "de4zq", name: "Anjali", copyNo: 179, host: "groom", sangeet: false, personal: true },
   { code: "3ccz6", name: "Poornima", copyNo: 180, host: "groom", sangeet: false, personal: true },
   { code: "7ptnr", name: "Aditi", copyNo: 181, host: "groom", sangeet: false, personal: true },
