@@ -163,6 +163,9 @@ const PEOPLE: Guest[] = [
   { code: "bc9wc", name: "Shruti", copyNo: 204, host: "groom", sangeet: false, personal: true },
   // AthrV Bois, Marriage Invitation sheet row 112 (Wedding & Reception, no Sangeet)
   { code: "m6cdk", name: "Divyamshu", copyNo: 205, host: "groom", sangeet: false, personal: true },
+  // AthrV Bois, Marriage Invitation sheet rows 113 and 114 (Wedding & Reception, no Sangeet)
+  { code: "7mxkz", name: "Deekshith", copyNo: 206, host: "groom", sangeet: false, personal: true },
+  { code: "b95en", name: "Vaishnavi", copyNo: 207, host: "groom", sangeet: false, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
