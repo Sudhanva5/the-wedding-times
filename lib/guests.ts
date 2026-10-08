@@ -150,6 +150,15 @@ const PEOPLE: Guest[] = [
   { code: "q5u2u", name: "Royston", copyNo: 195, host: "groom", sangeet: false, personal: true },
   // AthrV Bois, Marriage Invitation sheet row 104 (Wedding & Reception, no Sangeet)
   { code: "2b2bj", name: "Viraj", copyNo: 196, host: "groom", sangeet: false, personal: true },
+  // AthrV Bois, Marriage Invitation sheet rows 105 to 111 (Wedding & Reception, no Sangeet)
+  // Row 105 reads "Shreehsa" in the sheet; Sudhanva confirmed Shreesha. Abhishek is separate from Atreya Abhishek.
+  { code: "w3h5k", name: "Shreesha", copyNo: 197, host: "groom", sangeet: false, personal: true },
+  { code: "vaqg4", name: "Pratheek", copyNo: 198, host: "groom", sangeet: false, personal: true },
+  { code: "2yc3p", name: "Pranati", copyNo: 199, host: "groom", sangeet: false, personal: true },
+  { code: "b4dvm", name: "Prithvi", copyNo: 200, host: "groom", sangeet: false, personal: true },
+  { code: "9dewu", name: "Rakshith", copyNo: 201, host: "groom", sangeet: false, personal: true },
+  { code: "q4dy7", name: "Venkatesh", copyNo: 202, host: "groom", sangeet: false, personal: true },
+  { code: "tbg59", name: "Abhishek", copyNo: 203, host: "groom", sangeet: false, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
