@@ -169,6 +169,10 @@ const PEOPLE: Guest[] = [
   // AthrV Bois, Marriage Invitation sheet rows 115 and 116 (Wedding & Reception, no Sangeet)
   { code: "dg2qn", name: "Karak", copyNo: 208, host: "groom", sangeet: false, personal: true },
   { code: "s7mzr", name: "Girish", copyNo: 209, host: "groom", sangeet: false, personal: true },
+  // Sent in chat, not yet in the Marriage Invitation sheet (Wedding & Reception, no Sangeet)
+  { code: "3pvwg", name: "Ash", copyNo: 210, host: "groom", sangeet: false, personal: true },
+  { code: "2zce3", name: "Praveen", copyNo: 211, host: "groom", sangeet: false, personal: true },
+  { code: "sds5f", name: "Dattakumar", copyNo: 212, host: "groom", sangeet: false, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
