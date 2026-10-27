@@ -173,6 +173,8 @@ const PEOPLE: Guest[] = [
   { code: "3pvwg", name: "Ash", copyNo: 210, host: "groom", sangeet: false, personal: true },
   { code: "2zce3", name: "Praveen", copyNo: 211, host: "groom", sangeet: false, personal: true },
   { code: "sds5f", name: "Dattakumar", copyNo: 212, host: "groom", sangeet: false, personal: true },
+  // Sent in chat on 27 Oct, not yet in the Marriage Invitation sheet (Sangeet not specified; defaulted to Wedding & Reception, no Sangeet)
+  { code: "g66yf", name: "Prajwal", copyNo: 213, host: "groom", sangeet: false, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
