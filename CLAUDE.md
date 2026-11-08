@@ -82,7 +82,7 @@ Import GSAP only from `@/lib/gsap`. It registers ScrollTrigger, SplitText and Ph
 
 ### Assets that must stay in sync
 
-- The link preview copies the delivery screen. `app/og/[code]/route.tsx` repeats the geometry from `components/delivery.module.css` and `Delivery.tsx`: the twine knot at 49.05% × 60.5% of the roll, the 330×772 tag, the −7° tilt, the name-size steps at 16 and 26 characters, and the print positions on the roll (26.8% and 72.3%). Change both sides together.
+- The link preview copies the delivery screen. `app/og/[code]/route.tsx` repeats the geometry from `components/delivery.module.css` and `Delivery.tsx`: the twine knot at 49.05% × 60.5% of the roll, the 330×772 tag, the −7° tilt, the name-size steps at 16 and 26 characters (both capped by `lib/tagName.ts`, which shrinks a name whose longest word can't fit the tag on one line), and the print positions on the roll (26.8% and 72.3%). Change both sides together.
 - The props in `public/delivery/*.webp` (roll, twine, seal, tag) have PNG twins in `assets/og/`, and `assets/og/table.jpg` is cut from the table backdrop. Replace both when a prop changes.
 - `public/photos/ours/` feeds the carousel. `lib/photos.ts` reads it at build time in filename order, with no captions, and falls back to the invite's three photos when it's empty.
 - `Invitationn.pdf` (the 56 MB printed invite) is gitignored and exists only on this Mac. The design source is Figma file `re7DfkHuXuuJzlmGASDbwk`, page "Invite", with 864×1296 frames.

@@ -2,6 +2,7 @@
 
 import { forwardRef, useImperativeHandle, useRef } from "react";
 import { gsap, prefersReducedMotion, SplitText, useGSAP } from "@/lib/gsap";
+import { longestWordEm, NAME_FIT } from "@/lib/tagName";
 import d from "./delivery.module.css";
 
 export type DeliveryHandle = {
@@ -16,9 +17,14 @@ type Props = {
 };
 
 
-/** The name keeps its earlier size, so it fills more of the smaller tag. */
-function nameScale(name: string) {
-  return name.length > 26 ? 0.115 : name.length > 16 ? 0.14 : 0.165;
+/**
+ * The name keeps its earlier size, so it fills more of the smaller tag. A word too long for one line would
+ * break mid-word, so it shrinks the name until that word fits instead (.tagText spans 82% of the tag).
+ */
+function nameSize(name: string) {
+  const scale = name.length > 26 ? 0.115 : name.length > 16 ? 0.14 : 0.165;
+  const fit = (0.82 * NAME_FIT) / longestWordEm(name);
+  return `min(calc(var(--name-base) * ${scale}), calc(var(--tag-w) * ${fit.toFixed(4)}))`;
 }
 
 const TAG_TILT = -7;
@@ -183,7 +189,7 @@ export const Delivery = forwardRef<DeliveryHandle, Props>(function Delivery({ gu
             <img src="/delivery/tag.webp" alt="" width={330} height={772} fetchPriority="high" />
             <div className={d.tagText}>
               <span className={d.tagLabel}>Delivered to</span>
-              <span className={d.tagName} style={{ fontSize: `calc(var(--name-base) * ${nameScale(guestName)})` }}>
+              <span className={d.tagName} style={{ fontSize: nameSize(guestName) }}>
                 {guestName}
               </span>
             </div>

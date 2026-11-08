@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { DEFAULT_GUEST, getGuest, isGuestCode, listGuestCodes } from "@/lib/guests";
+import { longestWordEm, NAME_FIT } from "@/lib/tagName";
 
 // Personalised link preview: the tied roll with the guest's own tag, as WhatsApp and iMessage show it.
 export const dynamic = "force-static";
@@ -52,7 +53,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ code: s
   const tagLeft = cx - tagW / 2;
   const tagTop = cy - tagH / 2;
   const sealW = 124;
-  const nameSize = guest.name.length > 26 ? 17 : guest.name.length > 16 ? 21 : 25;
+  // same steps as the delivery tag, capped so the longest word fits the 86px text box on one line
+  const nameStep = guest.name.length > 26 ? 17 : guest.name.length > 16 ? 21 : 25;
+  const nameSize = Math.min(nameStep, Math.floor((((tagW - 18) * NAME_FIT) / longestWordEm(guest.name)) * 10) / 10);
 
   const png = new ImageResponse(
     (
