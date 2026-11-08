@@ -175,6 +175,11 @@ const PEOPLE: Guest[] = [
   { code: "sds5f", name: "Dattakumar", copyNo: 212, host: "groom", sangeet: false, personal: true },
   // Sent in chat on 27 Oct, not yet in the Marriage Invitation sheet (Sangeet not specified; defaulted to Wedding & Reception, no Sangeet)
   { code: "g66yf", name: "Prajwal", copyNo: 213, host: "groom", sangeet: false, personal: true },
+  // Sent in chat on 8 Nov, not yet in the Marriage Invitation sheet (side and Sangeet not specified;
+  // defaulted to Sudhanva's guests, Wedding & Reception, no Sangeet). Honorifics kept as Sudhanva typed them.
+  { code: "4fev4", name: "Suryanarayan Sir", copyNo: 214, host: "groom", sangeet: false, personal: true },
+  { code: "6u3qu", name: "Latha Maam", copyNo: 215, host: "groom", sangeet: false, personal: true },
+  { code: "x7dwr", name: "Yogish", copyNo: 216, host: "groom", sangeet: false, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
