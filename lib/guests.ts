@@ -180,6 +180,8 @@ const PEOPLE: Guest[] = [
   { code: "4fev4", name: "Suryanarayan Sir", copyNo: 214, host: "groom", sangeet: false, personal: true },
   { code: "6u3qu", name: "Latha Maam", copyNo: 215, host: "groom", sangeet: false, personal: true },
   { code: "x7dwr", name: "Yogish", copyNo: 216, host: "groom", sangeet: false, personal: true },
+  // Family broadcast (Sangeet, Wedding and Reception): the tag reads "Dear Family"
+  { code: "au793", name: "Dear Family", copyNo: 217, host: "groom", sangeet: true, personal: false },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
