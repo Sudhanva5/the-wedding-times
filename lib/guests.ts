@@ -182,6 +182,8 @@ const PEOPLE: Guest[] = [
   { code: "x7dwr", name: "Yogish", copyNo: 216, host: "groom", sangeet: false, personal: true },
   // Family broadcast (Sangeet, Wedding and Reception): the tag reads "Dear Family"
   { code: "au793", name: "Dear Family", copyNo: 217, host: "groom", sangeet: true, personal: false },
+  // Chat-only (not in the sheet)
+  { code: "7m63q", name: "Pachchu Mama", copyNo: 218, host: "groom", sangeet: true, personal: true },
 ];
 
 const ALL = [...EDITIONS, ...PEOPLE];
